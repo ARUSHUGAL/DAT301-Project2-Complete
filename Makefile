@@ -9,7 +9,7 @@ html: notebook
 	cd analysis && jupyter nbconvert --to html DAT301_Project2.ipynb
 
 docs: notebook
-	cd docs && latexmk -pdf -interaction=nonstopmode project_plan.tex contributions.tex report.tex slides.tex
+	cd docs && latexmk -pdf -interaction=nonstopmode project_plan.tex contributions.tex
 
 clean:
 	cd docs && latexmk -C
