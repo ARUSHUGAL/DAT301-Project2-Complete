@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\large\bfseries\color{blue!45!black}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Presentation Script}\\[5pt]
+{\large Is It Safe to Swim? Bacteria, Rain, and Wind at Chicago Beaches}\\[8pt]
+{\large DAT 301 Project 2 \quad$\cdot$\quad 10:40 total}\\[4pt]
+Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler
+\end{center}
+
+\noindent\textbf{How to use this script.} The times are speaking targets, not lines to read
+verbatim. Each block starts with the slide and the handoff. Pause after a number; let the figure
+carry the detail.
+
+\section*{Arush --- 0:00--1:00 (slides 1--3)}
+
+\textbf{Open.} ``Chicago samples its beaches every morning and posts a swim advisory when
+indicator bacteria cross the EPA threshold. The flag is based on one grab sample, and the lab
+result arrives hours later. We asked whether the weather can tell a swimmer anything useful
+before that result.''
+
+\textbf{Data.} ``We used two City of Chicago datasets: 34,967 lab rows and 211,060 hourly weather
+rows from three lakefront stations. After cleaning, that is 17,575 DNA tests, 17,586 culture
+tests, and 4,209 daily weather records.''
+
+\textbf{Handoff.} ``Ana will show what had to be repaired before those numbers were trustworthy,
+then answer Q1.''
+
+\section*{Ana --- 1:00--3:05 (cleaning and slide 4)}
+
+\textbf{Cleaning.} ``The raw lab file is one row per test, but a row can contain DNA, culture, or
+both. We dropped 376 rows with no beach, repaired 31 two-digit years, merged three beach-alias
+pairs, filled coordinates, and split the file into DNA and culture tables. On the weather side,
+we removed the Foster wind sensor after it stuck in 2021 and averaged wind as a vector, not as a
+scalar.''
+
+\textbf{Q1.} ``Q1 asks which beaches are riskiest. The citywide DNA advisory rate is 6.98\%.
+Humboldt, an inland site, is the outlier at 24.4\%. Rogers is 16.1\%, 63rd Street 13.4\%, while
+Foster and Oak Street are below 2\%. A beach's median bacteria level and its advisory rate
+correlate at rho equal to 0.77, so typical level is informative, but the spread still matters.''
+
+\textbf{Handoff.} ``Arush returns to the rain question.''
+
+\section*{Arush --- 3:05--4:25 (slides 5--6)}
+
+\textbf{Q2.} ``If runoff is the mechanism, the signal should be strongest in the 48 hours before a
+sample, not on the sample day itself. The dose-response is monotone: 5.6\% after a dry 48 hours,
+7.5\% after light or moderate rain, and 9.7\% after heavy rain. The chi-square p-value is
+$7.4\times10^{-13}$.''
+
+\textbf{Timing.} ``The lag odds ratios are 1.38 on the sample day, 1.80 one day before, 1.14 two
+days before, and 0.98 at lag three. The flag should look back two days, not just at today's sky.
+But rain alone is a weak day-level screen: AUC is 0.57. It is a warning, not a replacement for
+the official advisory.''
+
+\textbf{Handoff.} ``Grayson takes the wind question.''
+
+\section*{Grayson --- 4:25--6:30 (slide 7)}
+
+\textbf{Q3.} ``Onshore wind has no crude association: 7.05\% offshore versus 7.12\% onshore,
+p equal to 0.91. The interesting part is the interaction. Onshore mornings after a wet 48 hours
+run 10.6\%, compared with 8.4\% offshore and wet. In the adjusted model the onshore odds ratio is
+1.33, 95\% confidence interval 1.13 to 1.57; without Humboldt it is 1.38. That is secondary and
+model-dependent, not a stand-alone warning.''
+
+\textbf{Figure note.} ``The figure separates the regions because the lakefront is not one
+population. The wind result is a small shift, not a switch.''
+
+\textbf{Handoff.} ``Ivan explains why the two lab tests cannot be pooled.''
+
+\section*{Ivan --- 6:30--8:35 (slide 8)}
+
+\textbf{Q4.} ``Culture and DNA ran side by side only in 2015--2016. On 677 beach-days with both
+tests, culture flagged 23.5\% of days and DNA flagged 6.5\%. Agreement was 78.9\%, but Cohen's
+kappa was only 0.216, which is fair agreement. McNemar's exact p-value is
+$1.8\times10^{-24}$.''
+
+\textbf{Implication.} ``The methods measure different organisms in different units, and culture
+flags far more days. Advisory counts before and after the 2016 switch are not interchangeable.
+Any long-run comparison has to label the method.''
+
+\textbf{Handoff.} ``Tyler covers time, the model, and the close.''
+
+\section*{Tyler --- 8:35--10:40 (slides 9--14)}
+
+\textbf{Q5.} ``The yearly DNA advisory rate ranges from 2.3\% in 2023 to 14.6\% in 2018. The trend
+is negative but not significant: rho minus 0.47, p equal to 0.14. July is the highest month at
+8.6\%; May is the lowest at 5.1\%. These are descriptive patterns, not causal claims.''
+
+\textbf{Model.} ``The logistic model adds rain, onshore wind, temperature, region, month, and
+year. Rain is 1.013 per millimeter, onshore wind 1.33, and Humboldt 7.7 relative to the reference
+region. Pseudo R-squared is only 0.056, and the ROC AUC for rain alone is 0.57. Weather is
+associated with risk, but it is weak at the individual-day level.''
+
+\textbf{Conclusions.} ``Risk clusters by beach and region. Rain in the prior 48 hours is the
+clearest modifiable signal, and the effect peaks at lag one. Onshore wind is secondary. The two
+lab methods disagree, so do not pool advisory counts across 2016. Time trends are descriptive.''
+
+\textbf{Close.} ``For a swimmer: check the official flag, and after a wet day assume the water may
+still be elevated the next morning. Thank you. We are happy to take questions.''
+
+\section*{Question drill}
+
+\begin{itemize}
+\item \textbf{Why not predict with rain alone?} The AUC is 0.57; rain is a useful warning but a
+      weak classifier.
+\item \textbf{Why is Humboldt so high?} It is an inland park site, not a Lake Michigan beach, and
+      the model reports it separately.
+\item \textbf{Why is the wind result uncertain?} The crude association is null, and the adjusted
+      estimate is sensitive to specification and to Humboldt.
+\item \textbf{Why not pool culture and DNA?} Different organisms, units, and thresholds; kappa is
+      0.22 on the overlap.
+\item \textbf{What would you add next?} Turbidity, sewer overflows, gull counts, and a
+      beach-level hierarchical model.
+\end{itemize}
+
+\end{document}
