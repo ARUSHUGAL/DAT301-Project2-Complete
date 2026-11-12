@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\large\bfseries\color{blue!45!black}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries DAT 301 Project 2 --- Project Plan}\\[5pt]
+{\large Chicago Beach Water Quality: Bacteria, Rain, and Wind}\\[10pt]
+{\large Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}\\[4pt]
+Fall 2026 \quad$\cdot$\quad Arizona State University
+\end{center}
+
+\vspace{0.4em}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Repository:} \url{https://github.com/ARUSHUGAL/DAT301-Project2} (private)\\
+\textbf{One-command build:} \texttt{make all} \quad$\cdot$\quad
+\textbf{Notebook:} \texttt{analysis/DAT301\_Project2.ipynb}
+}}
+\end{center}
+
+\section{Project at a glance}
+
+This project asks a practical public-health question with open data: \emph{when is a Chicago
+beach likely to be under a swim advisory, and can weather tell us anything useful before the
+lab result arrives?} The analysis continues the topic of Project 1 but is a new Python project,
+not a translation of the earlier R report. It rebuilds the cleaning pipeline from the raw
+files, adds confidence intervals and formal tests, and adds a multivariable model and a
+rain-threshold ROC analysis.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Item & Detail\\
+\midrule
+Course & DAT 301, Fall 2026, Arizona State University\\
+Team & Ana, Arush, Grayson, Ivan, Tyler (five members)\\
+Deliverable & Executed Jupyter notebook, HTML/PDF report, data files, Beamer slides\\
+Data & Chicago Beach Lab Data and Beach Weather Stations (City of Chicago Data Portal)\\
+Analysis & pandas cleaning, Wilson intervals, chi-square, logistic regression, Cohen's
+$\kappa$, McNemar, ROC/AUC\\
+Documentation & All written documentation in LaTeX under \texttt{docs/}\\
+Presentation & 10--12 minutes, December 1 or 3 (group date to be announced)\\
+Peer feedback & Each member emails a confidential form by December 7, 2026\\
+\bottomrule
+\end{tabularx}
+\caption{Project summary.}
+\end{table}
+
+\section{Research questions}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item Which beaches and regions have the highest advisory rates, and does a beach's typical
+      bacteria level predict how often it is unsafe?
+\item How much does rain --- on the sample day and on the two days before --- raise advisory
+      risk, and is the effect the same across the lakefront?
+\item Does onshore wind raise risk, and does it compound with rain?
+\item When culture and DNA tests were run on the same beach-day, did they agree about which
+      days were unsafe?
+\item Has advisory risk changed across years and within the swim season?
+\end{enumerate}
+
+\section{Data}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+Dataset & What it contains & Size\\
+\midrule
+Beach Lab Data (\texttt{2ivx-z93u}) & One row per test; culture results 2006--2016,
+DNA/qPCR results 2015--2026; beach name, timestamp, readings, coordinates & 34,967 rows\\
+Beach Weather Stations (\texttt{k7hf-8y75}) & Hourly air temperature, rain, and wind from
+Foster, Oak Street, and 63rd Street & 211,060 rows\\
+\bottomrule
+\end{tabularx}
+\caption{Data sources. Both are published by the Chicago Park District on the City of Chicago
+Data Portal.}
+\end{table}
+
+The advisory thresholds come from the U.S. EPA recreational water quality criteria: 235
+CFU/100\,mL for \emph{E.~coli} (culture) and 1,000 CCE/100\,mL for enterococci (DNA/qPCR).
+The two tests measure different organisms in different units, which is why they are modeled
+separately and compared only on the 677 beach-days where both were run.
+
+\section{Methods}
+
+\subsection*{Cleaning}
+Drop the 376 rows with no beach name; repair years written as \texttt{0023} or \texttt{0016};
+merge the three alias pairs (Hartigan, Margaret T.~Burroughs, Marion Mahony Griffin); fill
+coordinates from a one-row-per-beach table; split the combined lab file into DNA and culture
+tables; flag capped culture readings; remove the stuck Foster wind sensor from 2021 onward;
+set impossible wind speeds and negative rain to missing; aggregate hourly weather to daily rain,
+temperature, and morning wind; compute 24- and 48-hour rain lags; and join weather to each test
+by date.
+
+\subsection*{Analysis}
+Advisory rates use Wilson 95\% intervals. Associations use chi-square tests. The rain analysis
+adds a lag odds-ratio series and a dose--response table. The method comparison uses a $2\times2$
+table, Cohen's $\kappa$, and an exact McNemar test. A logistic regression estimates adjusted
+associations with rain, onshore wind, temperature, region, month, and year. A ROC curve asks how
+well 48-hour rain alone ranks advisory days. All figures are produced by the notebook at 200 dpi.
+
+\subsection*{Reproducibility}
+The repository contains the raw files, the processed files, the notebook, the LaTeX sources,
+and a \texttt{Makefile}. A fresh clone plus \texttt{pip install -r requirements.txt} and
+\texttt{make all} reproduces the notebook, the HTML export, and every PDF. The notebook writes
+its headline numbers to \texttt{docs/key\_results.json}; the report and slides quote that file
+rather than hand-copied values.
+
+\section{Deliverables and submission checklist}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Requirement & Artifact & Owner\\
+\midrule
+Jupyter notebook report & \texttt{analysis/DAT301\_Project2.ipynb} & Arush\\
+HTML/PDF version & \texttt{analysis/DAT301\_Project2.html}, \texttt{docs/report.pdf} & Tyler\\
+Data files, not zipped & \texttt{data/raw/}, \texttt{data/processed/} & Ana\\
+Presentation slides & \texttt{docs/slides.pdf} (Beamer) & Tyler\\
+Project plan & \texttt{docs/project\_plan.pdf} & Arush\\
+Contribution record & \texttt{docs/contributions.pdf} & Ivan\\
+Peer feedback & Individual emails, not in the repo & Each member\\
+\bottomrule
+\end{tabularx}
+\caption{Submission checklist.}
+\end{table}
+
+\section{Timeline}
+
+\begin{longtable}{@{}p{0.15\textwidth}p{0.55\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Date & Milestone & Owner\\
+\midrule
+Wed, Nov 12 & Repository created; raw data audit; questions frozen & Ana, Arush\\
+Fri, Nov 14 & Cleaning pipeline reproducible from raw files & Ana\\
+Tue, Nov 18 & Q1--Q3 analysis drafts and first figures & Ana, Arush, Grayson\\
+Fri, Nov 21 & Q4--Q5 drafts; figure set v1; citations list & Ivan, Tyler\\
+Mon, Nov 24 & Notebook integration; full LaTeX report draft & Arush, Ivan\\
+Wed, Nov 26 & Internal review; reproducibility check; figure QA & All, Tyler lead\\
+Fri, Nov 28 & Slides v1; timed rehearsal & Tyler\\
+Sun, Nov 30 & Final fixes; freeze \texttt{main}; tag submission & Arush\\
+Dec 1 or 3 & Group presentation (date to be announced; attend both days) & All\\
+Mon, Dec 7 & Confidential peer-feedback forms emailed individually & Each member\\
+\bottomrule
+\caption{Working timeline. The presentation date is assigned by the instructor; the group
+plans to attend both December 1 and December 3.}
+\end{longtable}
+
+\section{Equal contribution plan}
+
+Every member owns one research question end-to-end and one functional lead role, and every
+member carries 22 hours of the 110-hour plan (20\% each). The full breakdown, per-person
+deliverables, and presentation segments are in \texttt{docs/contributions.pdf}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Member & Research question & Functional lead & Share\\
+\midrule
+Ana & Q1 --- beach and region risk & Data steward & 20\% (22 h)\\
+Arush & Q2 --- rain and lagged risk & Analysis and integration & 20\% (22 h)\\
+Grayson & Q3 --- onshore wind & Visualization & 20\% (22 h)\\
+Ivan & Q4 --- culture vs.\ DNA & Report and citations & 20\% (22 h)\\
+Tyler & Q5 --- time and season & Reproducibility and slides & 20\% (22 h)\\
+\bottomrule
+\end{tabular}
+\caption{Equal five-way ownership.}
+\end{table}
+
+\section{Risks and mitigation}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}Xp{0.18\textwidth}@{}}
+\toprule
+Risk & Mitigation & Owner\\
+\midrule
+Data portal URL or file changes & Raw files committed to the repo; checksums recorded in the
+  report appendix & Ana\\
+Method switch confounds time trend & DNA and culture analyzed separately; overlap compared
+  directly & Ivan\\
+Scope creep & Questions frozen Nov 14; new ideas go to a ``future work'' list & Arush\\
+Figures and prose drift apart & All headline numbers generated into
+  \texttt{key\_results.json} & Tyler\\
+Presentation overruns & Two timed rehearsals; 2:05--2:20 per speaker & Tyler\\
+A member is ill or absent & Each section has a named cross-reviewer; slides are shared & All\\
+Large data file rejected by Git & Weather file is 31 MB, below GitHub's 100 MB limit; no
+  notebooks with outputs are duplicated & Ana\\
+\bottomrule
+\end{tabularx}
+\caption{Risk register.}
+\end{table}
+
+\section{Grading map}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Rubric component & Where addressed & Points\\
+\midrule
+Background and problem definition & Report \S1; notebook introduction & 15\\
+Data wrangling, munging, cleaning & Report \S2; notebook \S2 & 15\\
+Exploratory data analysis & Q1--Q5; notebook \S3--\S7 & 20\\
+Data visualization & Nine figures, one style, consistent labels & 20\\
+Final conclusions, report, presentation & Report \S5--\S7; Beamer slides; rehearsal & 30\\
+\midrule
+Total & & 100\\
+\bottomrule
+\end{tabularx}
+\caption{Course rubric mapped to artifacts.}
+\end{table}
+
+\section{Collaboration rules}
+
+\begin{itemize}
+\item \textbf{Meetings:} Tuesday 7:00 p.m.\ on Zoom, plus a Saturday asynchronous check-in.
+\item \textbf{Branches:} \texttt{feat/q1-beaches}, \texttt{feat/q2-rain}, and so on; one
+      reviewer approves before merging to \texttt{main}.
+\item \textbf{Commits:} small and descriptive; never commit broken notebook outputs.
+\item \textbf{Definition of done:} the code runs from a clean clone, the figure or table is
+      exported, the section is written, and one teammate has reviewed it.
+\item \textbf{Presentation:} every member speaks for 2--3 minutes and explains their own
+      contribution; attendance on both presentation days is required for full credit.
+\item \textbf{Peer feedback:} each member fills out the confidential form independently and
+      emails it to the instructor by December 7; responses are not shared with teammates.
+\end{itemize}
+
+\end{document}

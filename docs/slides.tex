@@ -1,0 +1,328 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\graphicspath{{../figures/}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\title[Chicago Beach Water Quality]{Is It Safe to Swim?}
+\subtitle{Bacteria, Rain, and Wind at Chicago Beaches}
+\author{Ana \and Arush \and Grayson \and Ivan \and Tyler}
+\institute{DAT 301 $\cdot$ Project 2 $\cdot$ Fall 2026}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{The question}
+\begin{itemize}
+\item Chicago samples its beaches every morning and posts a swim advisory when indicator
+      bacteria exceed the EPA threshold.
+\item The flag is based on one grab sample, and the lab result arrives hours later.
+\item Can the weather tell a swimmer anything useful before the result?
+\end{itemize}
+\vspace{0.6em}
+\begin{block}{Five questions}
+\small
+Q1 Which beaches are riskiest? \quad
+Q2 Does rain raise risk? \quad
+Q3 Does onshore wind matter?\\
+Q4 Do the two lab tests agree? \quad
+Q5 Has risk changed over time?
+\end{block}
+\vfill
+{\scriptsize Presenter: Arush \quad$\cdot$\quad 0:00--0:20}
+\end{frame}
+
+\begin{frame}{Data and cleaning in one slide}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+\textbf{Lab data} (\texttt{2ivx-z93u})\\
+34,967 rows $\rightarrow$ 17,575 DNA tests and 17,586 culture tests.
+\vspace{0.5em}
+
+\textbf{Weather} (\texttt{k7hf-8y75})\\
+211,060 hourly rows from three lakefront stations $\rightarrow$ 4,209 daily records.
+\vspace{0.5em}
+
+\textbf{Thresholds}\\
+235 CFU/100\,mL (culture, \emph{E.~coli})\\
+1,000 CCE/100\,mL (DNA, enterococci)
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\textbf{Repairs that matter}
+\begin{itemize}
+\item 376 rows with no beach
+\item 31 two-digit years
+\item 3 beach alias pairs
+\item 176 capped culture readings
+\item Foster wind sensor stuck from 2021
+\item wind averaged as a vector, not a scalar
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Presenter: Arush \quad$\cdot$\quad data and pipeline}
+\end{frame}
+
+\begin{frame}{Q1 --- the risk is not evenly distributed}
+\centering
+\includegraphics[width=0.72\textwidth]{fig01_advisory_by_beach.png}
+\vspace{-0.4em}
+\begin{itemize}
+\small
+\item Citywide DNA advisory rate: \textbf{6.98\%}.
+\item Humboldt (inland site) 24.4\%; Rogers 16.1\%; 63rd Street 13.4\%.
+\item Lowest: Foster 1.6\%, Oak Street 1.9\%.
+\item Median level and advisory rate correlate at $\rho=0.77$.
+\end{itemize}
+\vfill
+{\scriptsize Presenter: Ana \quad$\cdot$\quad cleaning and Q1}
+\end{frame}
+
+\begin{frame}{Q2 --- rain in the previous 48 hours}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig02_rain_category.png}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Dose--response}\\
+Dry 5.6\% $\rightarrow$ light 7.5\% $\rightarrow$ moderate 7.5\% $\rightarrow$ heavy 9.7\%.
+\vspace{0.5em}
+
+$\chi^2_3=59.5$, $p=7.4\times 10^{-13}$.
+\vspace{0.9em}
+
+\textbf{Timing}\\
+Wet-vs-dry odds ratio:\\
+lag 0: 1.38 \quad lag 1: \textbf{1.80}\\
+lag 2: 1.14 \quad lag 3: 0.98.
+\vspace{0.6em}
+
+The flag should look back two days, not just at today's sky.
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Presenter: Arush \quad$\cdot$\quad Q2}
+\end{frame}
+
+\begin{frame}{Q2 --- the lag is the story}
+\centering
+\includegraphics[width=0.62\textwidth]{fig03_rain_lag_odds.png}
+\vspace{-0.3em}
+\begin{itemize}
+\small
+\item Strongest association one day before sampling.
+\item Adjusted rain odds ratio: 1.013 per mm, 1.139 per 10\,mm.
+\item Rain alone is a weak day-level screen: AUC $=0.57$.
+\end{itemize}
+\vfill
+{\scriptsize Presenter: Arush \quad$\cdot$\quad Q2}
+\end{frame}
+
+\begin{frame}{Q3 --- wind alone is not a strong signal}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig04_wind_by_region.png}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\textbf{Crude}\\
+Offshore 7.05\% vs.\ onshore 7.12\%; $p=0.91$.
+\vspace{0.8em}
+
+\textbf{Interaction with rain}\\
+Onshore + wet 48 h: 10.6\%\\
+Offshore + wet 48 h: 8.4\%.
+\vspace{0.8em}
+
+\textbf{Adjusted}\\
+Onshore OR 1.33 (1.13--1.57); 1.38 without Humboldt.
+\vspace{0.5em}
+
+Secondary, model-dependent --- not a stand-alone warning.
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Presenter: Grayson \quad$\cdot$\quad Q3}
+\end{frame}
+
+\begin{frame}{Q4 --- the two lab tests disagree}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig05_culture_vs_dna.png}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+677 beach-days with both tests (2015--2016).
+\vspace{0.6em}
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Culture & DNA\\
+\midrule
+Advisory rate & 23.5\% & 6.5\%\\
+\bottomrule
+\end{tabular}
+\vspace{0.8em}
+
+Agreement 78.9\%; $\kappa=0.216$ (fair).\\
+McNemar $p=1.8\times10^{-24}$.
+\vspace{0.8em}
+
+Advisory counts before and after the 2016 switch are not interchangeable.
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Presenter: Ivan \quad$\cdot$\quad Q4}
+\end{frame}
+
+\begin{frame}{Q5 --- time and season}
+\centering
+\includegraphics[width=0.9\textwidth]{fig06_time_patterns.png}
+\vspace{-0.3em}
+\begin{itemize}
+\small
+\item Yearly rates range from 2.3\% (2023) to 14.6\% (2018); trend $\rho=-0.47$, $p=0.14$.
+\item July is the highest month (8.6\%); May the lowest (5.1\%).
+\item Descriptive, not causal: method and sampling changed.
+\end{itemize}
+\vfill
+{\scriptsize Presenter: Tyler \quad$\cdot$\quad Q5}
+\end{frame}
+
+\begin{frame}{What the model adds}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Predictor & OR & $p$\\
+\midrule
+Rain (per mm) & 1.013 & $<0.001$\\
+Onshore wind & 1.333 & 0.001\\
+Temperature & 0.994 & 0.512\\
+Year (centered) & 0.884 & $<0.001$\\
+South Side & 2.136 & $<0.001$\\
+Humboldt & 7.705 & $<0.001$\\
+\bottomrule
+\end{tabular}
+\vspace{0.7em}
+
+Pseudo-$R^2=0.056$; $n=16,965$.
+\vspace{0.5em}
+
+Rain is associated, but weak at the day level.
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig08_rain_roc.png}
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Presenter: Tyler \quad$\cdot$\quad model and ROC}
+\end{frame}
+
+\begin{frame}{Conclusions}
+\begin{enumerate}
+\item \textbf{Risk clusters by beach and region.} Humboldt is an inland outlier; the stable
+      high-volume beaches are 63rd Street, Montrose, and Calumet.
+\item \textbf{Rain in the prior 48 hours is the clearest modifiable signal.} The effect peaks at
+      lag 1 and is modest at the individual-day level.
+\item \textbf{Onshore wind is secondary.} The crude association is null; the adjusted OR is
+      1.33 and sensitive to specification.
+\item \textbf{The two lab methods disagree.} $\kappa=0.22$; culture flags far more days than DNA.
+      Do not pool advisory counts across 2016.
+\item \textbf{Time trends are descriptive.} No significant yearly trend; July is the highest
+      month.
+\end{enumerate}
+\vfill
+{\scriptsize Presenter: Tyler \quad$\cdot$\quad conclusions}
+\end{frame}
+
+\begin{frame}{Limitations and what we would do next}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Limitations}
+\begin{itemize}
+\item Citywide weather, not beach-level currents.
+\item One morning grab sample per day.
+\item Culture readings capped near 2,420.
+\item Only 677 overlapping culture--DNA days.
+\item Observational model; omitted confounders.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Next steps}
+\begin{itemize}
+\item Add turbidity, sewer overflows, and gull counts.
+\item Fit a beach-level hierarchical model.
+\item Test a 48-hour rain alert against real advisory outcomes.
+\item Build a public dashboard that labels the method switch.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{1em}
+\begin{block}{For a swimmer}
+Check the official flag. After a wet day, assume the water may still be elevated the next
+morning.
+\end{block}
+\vfill
+{\scriptsize Presenter: Tyler \quad$\cdot$\quad close}
+\end{frame}
+
+\begin{frame}{Team and equal contribution}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Member & Owns & Functional lead\\
+\midrule
+Ana & Q1 --- beaches and regions & Data steward\\
+Arush & Q2 --- rain and lagged risk & Analysis and integration\\
+Grayson & Q3 --- onshore wind & Visualization\\
+Ivan & Q4 --- culture vs.\ DNA & Report and citations\\
+Tyler & Q5 --- time and season & Reproducibility and slides\\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+
+Each member: 20\% of the work, 22 of 110 hours, and a 2--3 minute segment.
+\vspace{0.8em}
+
+Repo: \texttt{github.com/ARUSHUGAL/DAT301-Project2} (private)
+\vfill
+{\scriptsize All presenters \quad$\cdot$\quad 10:40 total}
+\end{frame}
+
+\begin{frame}{Thank you --- questions}
+\centering
+\vspace{1.2em}
+{\Large Questions?}
+\vspace{1.6em}
+
+\begin{block}{One-sentence takeaway}
+Rain in the previous 48 hours is a real but modest warning; the official advisory is still the
+decision, and the 2016 lab-method switch must be labeled in any long-run comparison.
+\end{block}
+\vspace{1.5em}
+{\small Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}
+\end{frame}
+
+\end{document}

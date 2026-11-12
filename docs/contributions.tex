@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\large\bfseries\color{blue!45!black}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Equal Contribution Plan}\\[5pt]
+{\large DAT 301 Project 2 --- Chicago Beach Water Quality}\\[10pt]
+{\large Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}\\[4pt]
+Fall 2026
+\end{center}
+
+\section{Principle}
+
+The assignment requires every member to contribute equally across research, data collection,
+cleaning, analysis, visualization, interpretation, writing, and presentation. A simple
+``everyone does a bit of everything'' plan is hard to audit, so this project uses a
+\textbf{one-question, one-lead} structure:
+
+\begin{itemize}
+\item Each member owns one research question end-to-end: cleaning decisions for that question,
+      the analysis, the figure, the written section, and the presentation segment.
+\item Each member also owns one functional lead role that serves the whole team.
+\item Every member reviews one teammate's section and attends every meeting.
+\item The work plan totals 110 hours; each member is assigned exactly 22 hours (20\%).
+\end{itemize}
+
+\section{Ownership at a glance}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}llllX@{}}
+\toprule
+Member & Question & Functional lead & Hours & Main artifacts\\
+\midrule
+Ana & Q1 --- beach and region risk & Data steward & 22 & Cleaning pipeline, Q1 section,
+  Figure 1, data dictionary\\
+Arush & Q2 --- rain and lagged risk & Analysis and integration & 22 & Q2 section, lag analysis,
+  logistic model, notebook integration\\
+Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 3--4 and 9, figure
+  style guide\\
+Ivan & Q4 --- culture vs.\ DNA & Report and citations & 22 & Q4 section, Figure 5, reference
+  list, LaTeX report editing\\
+Tyler & Q5 --- time and season & Reproducibility and slides & 22 & Q5 section, Figure 6,
+  Beamer slides, \texttt{make all} check\\
+\bottomrule
+\end{tabularx}
+\caption{Five equal 20\% shares.}
+\end{table}
+
+\section{Work breakdown}
+
+The table assigns hours by phase. The row totals equal the column totals: 110 hours, 22 per
+person.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccccc r@{}}
+\toprule
+Phase & Ana & Arush & Grayson & Ivan & Tyler & Total\\
+\midrule
+Setup, data audit, repository        & 3 & 2 & 1 & 2 & 1 & 9\\
+Cleaning pipeline and QA             & 6 & 2 & 1 & 1 & 1 & 11\\
+Question analysis (Q1--Q5)           & 4 & 5 & 4 & 4 & 4 & 21\\
+Figures and visual QA                & 1 & 1 & 5 & 1 & 1 & 9\\
+Notebook integration                 & 1 & 5 & 1 & 2 & 1 & 10\\
+Report writing and editing           & 2 & 1 & 3 & 5 & 3 & 14\\
+Slides and rehearsal                 & 1 & 1 & 2 & 1 & 5 & 10\\
+Reproducibility and final QA         & 1 & 2 & 1 & 2 & 2 & 8\\
+Meetings and peer feedback           & 1 & 1 & 2 & 2 & 1 & 7\\
+Presentation                         & 2 & 2 & 2 & 2 & 3 & 11\\
+\midrule
+\textbf{Total}                       & \textbf{22} & \textbf{22} & \textbf{22} & \textbf{22}
+  & \textbf{22} & \textbf{110}\\
+\bottomrule
+\end{tabular}
+\caption{Equal hour allocation.}
+\end{table}
+
+\section{Individual responsibilities}
+
+\subsection*{Ana --- data steward and Q1}
+
+\textbf{Owns:} the raw-to-clean pipeline, the beach alias map, coordinates and regions, and the
+data dictionary. Q1 asks which beaches and regions have the highest advisory rates and whether
+a beach's median level predicts its advisory rate.
+
+\textbf{Deliverables:} \texttt{data/processed/dna\_clean.csv},
+\texttt{culture\_clean.csv}, and \texttt{daily\_weather.csv}; notebook \S2 and \S3; Figure 1;
+the data-dictionary appendix; review of Tyler's Q5 prose.
+
+\textbf{Definition of done:} the pipeline reproduces the Project 1 advisory rate within 0.1
+percentage points, the three alias pairs resolve to one beach each, and the output tables pass
+a missing-value audit.
+
+\subsection*{Arush --- analysis lead and Q2}
+
+\textbf{Owns:} the rain analysis, the lag odds ratios, the logistic model, the ROC curve, and
+the final notebook merge. Q2 asks whether rain in the prior 48 hours raises advisory risk and
+whether the signal is immediate or delayed.
+
+\textbf{Deliverables:} notebook \S4 and \S8; Figures 2, 3, 7, and 8; the model coefficient
+table; the integrated notebook; the repository tag.
+
+\textbf{Definition of done:} the notebook runs end-to-end in a clean kernel, every headline
+number is written to \texttt{key\_results.json}, and the model's assumptions and limitations are
+stated in the report.
+
+\subsection*{Grayson --- visualization lead and Q3}
+
+\textbf{Owns:} the figure system, the color and labeling standard, and Q3. Q3 asks whether
+onshore wind raises risk and whether it compounds with rain.
+
+\textbf{Deliverables:} notebook \S5; Figures 4 and 9; a one-page figure style guide in the
+report appendix; review of Ana's Q1 figure; final export of all nine figures at 200 dpi.
+
+\textbf{Definition of done:} every figure has a title, units, sample-size note where needed, a
+colorblind-safe palette, and a caption that states the takeaway rather than repeating the axes.
+
+\subsection*{Ivan --- report editor and Q4}
+
+\textbf{Owns:} the culture--DNA comparison, the citation list, and the LaTeX report. Q4 asks
+whether the two lab methods agreed on unsafe days in the 2015--2016 overlap.
+
+\textbf{Deliverables:} notebook \S6; Figure 5; the $2\times2$ table, $\kappa$, and McNemar
+results; the reference list; the compiled \texttt{report.pdf}; review of Grayson's Q3 section.
+
+\textbf{Definition of done:} every factual claim has a source, every dataset ID and URL resolves,
+and the report compiles without warnings.
+
+\subsection*{Tyler --- reproducibility lead and Q5}
+
+\textbf{Owns:} the time and season analysis, the Beamer slides, the timed rehearsal, and the
+clean-clone check. Q5 asks whether advisory risk changed across years and within the swim
+season.
+
+\textbf{Deliverables:} notebook \S7; Figure 6; \texttt{slides.pdf}; the reproducibility appendix;
+the final \texttt{make all} run; review of Arush's model section.
+
+\textbf{Definition of done:} a fresh clone plus \texttt{make all} reproduces the notebook, HTML,
+and all PDFs; the talk finishes under 12 minutes; every member has spoken for at least two
+minutes in rehearsal.
+
+\section{Shared responsibilities}
+
+\begin{itemize}
+\item Attend the Tuesday meeting and the Saturday check-in; send a written update if absent.
+\item Review one teammate's section before the Nov 26 internal review.
+\item Keep the notebook executable; never commit an error cell.
+\item Present your own question for 2--3 minutes and answer questions in your area.
+\item Submit your own confidential peer-feedback form by December 7; do not share responses.
+\end{itemize}
+
+\section{Presentation plan}
+
+The presentation target is 10--12 minutes. The plan is 10:40 of speaking plus transitions, and
+every member speaks within the required 2--3 minute range.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Order & Speaker & Segment & Time\\
+\midrule
+1 & Arush & Opening, problem, data, and Q2 (rain) & 2:20\\
+2 & Ana & Cleaning and Q1 (beaches and regions) & 2:05\\
+3 & Grayson & Q3 (onshore wind) and the figure system & 2:05\\
+4 & Ivan & Q4 (culture vs.\ DNA) and measurement implications & 2:05\\
+5 & Tyler & Q5 (time and season), conclusions, and close & 2:05\\
+\midrule
+ & & \textbf{Total speaking time} & \textbf{10:40}\\
+\bottomrule
+\end{tabular}
+\caption{Run of show. Rehearse twice with a timer; cut content, not the conclusion.}
+\end{table}
+
+Attendance on both December 1 and December 3 is required for full credit, even if the group
+presents on only one of those days. The group will confirm its assigned date when the instructor
+announces it.
+
+\section{Contribution log}
+
+The team keeps a lightweight log in the repository. Each row records a dated, reviewable
+artifact rather than a vague claim.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth}p{0.14\textwidth}Xp{0.18\textwidth}@{}}
+\toprule
+Date & Member & Task and artifact & Reviewed by\\
+\midrule
+Nov 14 & Ana & Cleaning pipeline and data dictionary & Arush\\
+Nov 18 & Arush & Q2 analysis and lag figure & Grayson\\
+Nov 18 & Grayson & Q3 analysis and wind figure & Ivan\\
+Nov 21 & Ivan & Q4 analysis and agreement figure & Tyler\\
+Nov 21 & Tyler & Q5 analysis and time figure & Ana\\
+Nov 24 & Ivan & Report draft and references & All\\
+Nov 26 & Tyler & Clean-clone build and slide draft & All\\
+Nov 30 & All & Timed rehearsal and final fixes & All\\
+\bottomrule
+\end{tabularx}
+\caption{Contribution log. Add the commit hash or pull-request number when each row is merged.}
+\end{table}
+
+\section{Conflict resolution}
+
+If two members disagree about a method or a claim, the group runs the smallest test that can
+settle it and records the decision in the notebook. If a member misses two consecutive
+deliverables, the team first checks for an access or workload problem, then reallocates the
+task and documents the change in this log. The goal is a complete, honest record, not a
+punitive one.
+
+\end{document}

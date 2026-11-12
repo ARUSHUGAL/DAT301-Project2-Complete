@@ -1,0 +1,50 @@
+{
+  "n_dna": 17575,
+  "n_culture": 17586,
+  "dna_advisory_rate": 0.06975817923186345,
+  "culture_advisory_rate": 0.13721141817354715,
+  "top_beach": "Humboldt",
+  "top_beach_rate": 0.24385964912280703,
+  "top_beach_n": 570,
+  "region_rates": {
+    "Humboldt Park (inland)": 0.24385964912280703,
+    "South Side": 0.08171206225680934,
+    "North Side": 0.0590032154340836,
+    "Downtown": 0.039781591263650544
+  },
+  "rain_chi2_p": 7.367541768412771e-13,
+  "rain_rates": {
+    "Dry (under 0.5 mm)": 0.056253889234598634,
+    "Light (0.5 to 5 mm)": 0.07467532467532467,
+    "Moderate (5 to 15 mm)": 0.0747245179063361,
+    "Heavy (over 15 mm)": 0.09670188920909382
+  },
+  "rain_lag_or": {
+    "0": 1.3847401625258262,
+    "1": 1.8030178330365154,
+    "2": 1.136739464855784,
+    "3": 0.9787471761837563
+  },
+  "wind_p": 0.9082605622302617,
+  "wind_rates": {
+    "offshore": 0.07047124945957631,
+    "onshore": 0.07124762507916403
+  },
+  "spearman_median_rate": 0.7669172932330827,
+  "onshore_or": 1.332910758528437,
+  "onshore_or_no_humboldt": 1.378673765958449,
+  "rain_or_per_10mm": 1.1389379869039526,
+  "overlap_n": 677,
+  "overlap_agreement": 0.7887740029542097,
+  "kappa": 0.21571788494722097,
+  "mcnemar_p": 1.784579309720174e-24,
+  "dna_only": 14,
+  "culture_only": 129,
+  "year_trend_p": 0.14199852020631992,
+  "year_trend_rho": -0.4727272727272727,
+  "logit_auc": 0.5667852211464683,
+  "logit_rain_or": 1.0130946171096928,
+  "roc_cutoff_mm": 1.8900000000000001,
+  "roc_sensitivity": 0.5615640599001663,
+  "roc_specificity": 0.5644864556239295
+}
