@@ -1,7 +1,8 @@
-"""Build the presentation memes from the project's own results.
+"""Build the presentation memes.
 
-Every number on a meme is read from docs/key_results.json or recomputed from the processed
-CSVs, so the memes stay in sync with the notebook. Run after the notebook:
+Each meme uses the picture's usual meme meaning and makes one point from the slide it sits on.
+Any number on a meme is read from docs/key_results.json or recomputed from the processed CSVs,
+so the jokes stay in sync with the notebook. Run after the notebook:
 
     python3 scripts/make_memes.py
 """
@@ -15,8 +16,10 @@ import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "figures" / "memes" / "source"
 OUT = ROOT / "figures" / "memes"
 OUT.mkdir(parents=True, exist_ok=True)
 K = json.loads((ROOT / "docs" / "key_results.json").read_text())
@@ -28,139 +31,125 @@ if Path(IMPACT).exists():
 else:
     MEME_FONT = "DejaVu Sans"
 OUTLINE = [pe.withStroke(linewidth=4, foreground="black")]
-MAROON, GOLD, GREY = "#8C1D40", "#FFC627", "#5C6670"  # ASU maroon and gold
+BORDER = "#d6d1cc"
+
+CARD_WIDTH = 3.0      # inches; every card is drawn at the same width
+CAPTION_SIZE = 17     # points; the largest caption size, shrunk only if a line is too long
 
 
-def meme_text(ax, x, y, s, size, color="white", **kw):
-    ax.text(x, y, s, fontsize=size, color=color, fontfamily=MEME_FONT, ha="center",
-            va="center", path_effects=OUTLINE, transform=ax.transAxes, **kw)
+def load(image, crop=None):
+    """Read an image; crop is (top, bottom, left, right) as fractions to keep."""
+    img = plt.imread(SRC / image)
+    if crop:
+        h, w = img.shape[:2]
+        t, b, l, r = crop
+        img = img[int(t * h):int(b * h), int(l * w):int(r * w)]
+    return img
 
 
-def plain_text(ax, x, y, s, size, color="black", **kw):
-    ax.text(x, y, s, fontsize=size, color=color, transform=ax.transAxes, **kw)
-
-
-def save(fig, name):
-    fig.savefig(OUT / name, dpi=200, bbox_inches="tight", facecolor=fig.get_facecolor())
+def finish(fig, name):
+    fig.add_artist(Rectangle((0, 0), 1, 1, transform=fig.transFigure, fill=False,
+                             edgecolor=BORDER, linewidth=2))
+    fig.savefig(OUT / name, dpi=220, facecolor="white")
     plt.close(fig)
 
 
-# 2. Q2: yesterday's rain is still watching you (peeking-from-behind-a-tree format).
-lag = K["rain_lag_or"]
-photo = plt.imread(ROOT / "figures" / "memes" / "source" / "peeking.jpeg")
-fig = plt.figure(figsize=(3.6, 4.5), facecolor="white")
-head = fig.add_axes([0, 0.70, 1, 0.30])
-pic = fig.add_axes([0.04, 0.02, 0.92, 0.68])
-head.axis("off")
-head.text(0.04, 0.80, "Me: it's sunny today,", fontsize=13, fontweight="bold",
-          transform=head.transAxes, va="center")
-head.text(0.04, 0.55, "the lake must be fine", fontsize=13, fontweight="bold",
-          transform=head.transAxes, va="center")
-head.text(0.04, 0.22, f"Yesterday's rain (odds ratio {lag['1']:.2f}):", fontsize=12,
-          color=MAROON, fontweight="bold", transform=head.transAxes, va="center")
-pic.imshow(photo, interpolation="lanczos")
-pic.set_xticks([]); pic.set_yticks([])
-for sp in pic.spines.values():
-    sp.set_color("#d9d9d9")
-save(fig, "meme_q2_lag.png")
+def fit_size(text, max_size, width_in, family=None, weight="bold"):
+    """Largest font size (up to max_size) at which every line fits width_in inches."""
+    fig = plt.figure(figsize=(width_in, 1))
+    renderer = fig.canvas.get_renderer()
+    widest = 0
+    for line in text.split("\n"):
+        t = fig.text(0, 0, line, fontsize=max_size, fontweight=weight, fontfamily=family)
+        widest = max(widest, t.get_window_extent(renderer).width / fig.dpi)
+    plt.close(fig)
+    return min(max_size, max_size * width_in / widest)
 
-# 3. Q4: same water, same days, very different verdicts.
+
+def pad_to(img, aspect):
+    """Pad with white left and right so width / height is at least `aspect`."""
+    import numpy as np
+    h, w = img.shape[:2]
+    if w / h >= aspect:
+        return img
+    new_w = int(h * aspect)
+    fill = 1.0 if img.dtype.kind == "f" else 255
+    out = np.full((h, new_w) + img.shape[2:], fill, dtype=img.dtype)
+    if out.ndim == 3 and out.shape[2] == 4:
+        out[..., 3] = 1.0 if img.dtype.kind == "f" else 255
+    x = (new_w - w) // 2
+    out[:, x:x + w] = img
+    return out
+
+
+def card(image, caption, name, crop=None, overlay=None, min_aspect=None):
+    """Caption-above-picture card, the format most current memes use."""
+    img = load(image, crop)
+    if min_aspect:
+        img = pad_to(img, min_aspect)
+    h, w = img.shape[:2]
+    lines = caption.count("\n") + 1
+    size = fit_size(caption, CAPTION_SIZE, CARD_WIDTH * 0.90)
+    cap_h = size / 72 * 1.28 * lines + 0.24
+    pic_h = CARD_WIDTH * h / w
+    total = pic_h + cap_h
+    fig = plt.figure(figsize=(CARD_WIDTH, total), facecolor="white")
+    cap = fig.add_axes([0, pic_h / total, 1, cap_h / total])
+    cap.axis("off")
+    cap.text(0.05, 0.5, caption, fontsize=size, fontweight="bold", va="center",
+             ha="left", transform=cap.transAxes, linespacing=1.18, color="#191919")
+    pic = fig.add_axes([0, 0, 1, pic_h / total])
+    pic.imshow(img, interpolation="lanczos")
+    pic.axis("off")
+    for x, y, text, ha, va, share in overlay or []:
+        osize = fit_size(text, 26, CARD_WIDTH * share, family=MEME_FONT, weight="normal")
+        pic.text(x, y, text, transform=pic.transAxes, ha=ha, va=va, fontsize=osize,
+                 color="white", fontfamily=MEME_FONT, path_effects=OUTLINE, linespacing=1.0)
+    finish(fig, name)
+
+
+# Q4 numbers, recomputed from the cleaned tables.
 dna = pd.read_csv(ROOT / "data" / "processed" / "dna_clean.csv",
                   usecols=["beach", "date", "advisory"])
 cul = pd.read_csv(ROOT / "data" / "processed" / "culture_clean.csv",
                   usecols=["beach", "date", "advisory"])
 both = dna.merge(cul, on=["beach", "date"], suffixes=("_dna", "_culture"))
 assert len(both) == K["overlap_n"], "overlap count no longer matches key_results.json"
-cul_rate = both.advisory_culture.mean()
-dna_rate = both.advisory_dna.mean()
+stricter = both.advisory_culture.sum() / both.advisory_dna.sum()
 
-SRC = ROOT / "figures" / "memes" / "source"
-top = K["top_beach"]
-top_rate = K["top_beach_rate"]
+# Slide 3. The log shows up with a bat: cleaning data by force.
+card("log_with_bat.jpg", "pandas, walking up to\n31 two-digit years:", "meme_data_log.png",
+     min_aspect=0.85)
 
+# Slide 4. The polite cat: awkwardly smiling through something it should not be part of.
+card("polite_cat.jpeg", f"{K['top_beach']}: not on the\nlake, still #1:",
+     "meme_q1_polite_cat.png")
 
-def caption_meme(image, caption, name, crop=None, width=3.6, size=12.5):
-    """Twitter-style meme: bold caption on white above the picture."""
-    img = plt.imread(SRC / image)
-    if crop:  # (top, bottom, left, right) as fractions of the image to keep
-        h, w = img.shape[:2]
-        t, bt, l, r = crop
-        img = img[int(t * h):int(bt * h), int(l * w):int(r * w)]
-    h, w = img.shape[:2]
-    lines = caption.count("\n") + 1
-    cap_h = size / 72 * 1.3 * lines + 0.22
-    pic_h = width * h / w
-    fig = plt.figure(figsize=(width, pic_h + cap_h), facecolor="white")
-    top = fig.add_axes([0, pic_h / (pic_h + cap_h), 1, cap_h / (pic_h + cap_h)])
-    top.axis("off")
-    top.text(0.04, 0.5, caption, fontsize=size, fontweight="bold", va="center", ha="left",
-             transform=top.transAxes, linespacing=1.25)
-    pic = fig.add_axes([0, 0, 1, pic_h / (pic_h + cap_h)])
-    pic.imshow(img, interpolation="lanczos")
-    pic.axis("off")
-    save(fig, name)
+# Slide 6. Something lurking behind a tree.
+card("peeking.jpeg", "Yesterday's rain,\non a sunny morning:", "meme_q2_lag.png")
 
+# Slide 7. Fast asleep. Crop the studio watermark off the bottom.
+card("sleeping_dragon.png", "Onshore wind\non a dry day:", "meme_q3_sleeping.png",
+     crop=(0, 0.88, 0.05, 0.95))
 
-# Slide 3: the raw data. Counts come from the notebook's cleaning section.
-caption_meme("log_with_bat.jpg",
-             "Me opening\n34,967 raw rows:",
-             "meme_data_log.png", width=2.4, size=28)
+# Slide 8. Sue: confidently stating her own version of events.
+card("sue.jpeg", f"The culture test,\nflagging {stricter:.1f}\u00d7 more days:",
+     "meme_q4_sue.png", crop=(0.04, 0.96, 0.04, 0.96))
 
-# Slide 4: Q1.
-caption_meme("polite_cat.jpeg",
-             f"{top}: {top_rate:.1%}.\nNot even on the lake.",
-             "meme_q1_polite_cat.png", width=3.0, size=25)
+# Slide 9. The trend has not gone away. Trim the black side bars.
+card("bonus.jpeg", "Chicago beach bacteria\nsince 2015:", "meme_q5_never.png",
+     crop=(0, 1, 0.11, 0.89), overlay=[(0.5, 0.96, "NEVER GONNA GIVE YOU UP", "center", "top", 0.92)])
 
-# Slide 7: Q3. Crop off the studio watermark in the bottom-right corner.
-caption_meme("sleeping_dragon.png",
-             f"Onshore wind alone (p = {K['wind_p']:.2f}):",
-             "meme_q3_sleeping.png", crop=(0, 0.90, 0, 1), width=3.6, size=20)
+# Slide 10. Blep: trying its best and not quite getting there.
+card("tongue_cat.jpeg", "Our rain-only model,\ndoing its best:", "meme_model_tongue_cat.png")
 
-# Slide 8: Q4.
-caption_meme("sue.jpeg",
-             f"DNA: {dna_rate:.1%} unsafe.\nCulture: {cul_rate:.1%}.",
-             "meme_q4_sue.png", crop=(0.04, 0.96, 0.04, 0.96), width=3.0, size=25)
+# Slide 12. Two friends at the beach.
+card("football_argument.jpeg", "Every beach trip\nafter a storm:", "meme_swimmer_argument.png",
+     overlay=[(0.03, 0.95, "It rained\nyesterday.", "left", "top", 0.36),
+              (0.97, 0.95, "It's sunny.\nThe lake\nis fine.", "right", "top", 0.36)])
 
-# Slide 10: the model.
-caption_meme("tongue_cat.jpeg",
-             f"Rain-only model\n(AUC {K['logit_auc']:.2f}):",
-             "meme_model_tongue_cat.png", width=2.6, size=20)
-
-# Slide 12: the swimmer advice, as an argument over two speech labels.
-img = plt.imread(SRC / "football_argument.jpeg")
-h, w = img.shape[:2]
-fig = plt.figure(figsize=(4.6, 4.6 * h / w), facecolor="white")
-ax = fig.add_axes([0, 0, 1, 1])
-ax.imshow(img, interpolation="lanczos")
-ax.axis("off")
-ax.text(0.97, 0.95, "It's sunny today.\nThe lake is fine.", transform=ax.transAxes, ha="right",
-        va="top", fontsize=14, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE,
-        linespacing=1.05)
-ax.text(0.03, 0.95, "It rained\nyesterday.", transform=ax.transAxes, ha="left", va="top",
-        fontsize=14, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE, linespacing=1.05)
-ax.text(0.03, 0.05, f"Odds ratio {lag['1']:.2f}.\nCheck the flag.", transform=ax.transAxes,
-        ha="left", va="bottom", fontsize=14, color=GOLD, fontfamily=MEME_FONT,
-        path_effects=OUTLINE, linespacing=1.05)
-save(fig, "meme_swimmer_argument.png")
-
-# Slide 9: Q5. Risk has not gone away over time.
-img = plt.imread(SRC / "bonus.jpeg")
-img = img[:, int(0.11 * img.shape[1]):int(0.89 * img.shape[1])]  # trim the black side bars
-h, w = img.shape[:2]
-fig = plt.figure(figsize=(4.6, 4.6 * h / w), facecolor="white")
-ax = fig.add_axes([0, 0, 1, 1])
-ax.imshow(img, interpolation="lanczos")
-ax.axis("off")
-ax.text(0.5, 0.97, "NEVER GONNA GIVE YOU UP", transform=ax.transAxes, ha="center", va="top",
-        fontsize=19, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE)
-ax.text(0.5, 0.04, f"Chicago bacteria, 2015 to 2026\n(no significant decline, p = {K['year_trend_p']:.2f})",
-        transform=ax.transAxes, ha="center", va="bottom", fontsize=13, color="white",
-        fontfamily=MEME_FONT, path_effects=OUTLINE, linespacing=1.1)
-save(fig, "meme_q5_never.png")
-
-# Slide 14: questions.
-caption_meme("propeller_cat.png", "Us, ready for\nyour questions:",
-             "meme_questions_cat.png", width=2.6, size=20)
+# Slide 14. The propeller beanie: ready, slightly out of its depth.
+card("propeller_cat.png", "Us after ten minutes\nof odds ratios:", "meme_questions_cat.png")
 
 print(f"Wrote memes to {OUT}")
-print(f"Q4 overlap: culture {cul_rate:.1%}, DNA {dna_rate:.1%}, n={len(both)}")
+print(f"Culture flags {stricter:.2f}x as many overlap days as DNA (n={len(both)})")
