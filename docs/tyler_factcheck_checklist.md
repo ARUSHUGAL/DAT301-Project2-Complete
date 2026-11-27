@@ -74,7 +74,7 @@ OK or the mismatch.
 Run on your own machine, from an empty folder:
 
 ```bash
-git clone https://github.com/ARUSHUGAL/DAT301-Project2-Complete.git final-check
+git clone https://github.com/ARUSHUGAL/DAT301-Project2.git final-check
 cd final-check
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -85,7 +85,7 @@ make all
 - [ ] `analysis/DAT301_Project2.html` opens and shows all nine figures.
 - [ ] `docs/slides.pdf` has 14 slides; `docs/report.pdf` has 10 pages.
 
-(Ask Arush for read access to the private repo first.)
+(You need to have accepted the GitHub invitation to the team repository.)
 
 ## Part 5 — Timed rehearsal
 

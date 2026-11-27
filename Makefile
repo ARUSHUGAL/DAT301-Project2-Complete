@@ -12,7 +12,7 @@ html: notebook
 	cd analysis && jupyter nbconvert --to html DAT301_Project2.ipynb
 
 docs: memes
-	cd docs && latexmk -pdf -interaction=nonstopmode project_plan.tex contributions.tex report.tex slides.tex phase3_final.tex presentation_script.tex peer_feedback_worksheet.tex
+	cd docs && latexmk -pdf -interaction=nonstopmode report.tex slides.tex contributions.tex presentation_script.tex figure_style.tex
 
 clean:
 	cd docs && latexmk -C

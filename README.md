@@ -1,104 +1,117 @@
-# DAT 301 Project 2 — Chicago Beach Water Quality
+# Is It Safe to Swim? Bacteria, Rain, and Wind at Chicago Beaches
 
-**Private complete version.** Owner: Arush Ugal. No collaborators.
-
+**DAT 301 — Project 2 · Fall 2026 · Arizona State University**
 **Team:** Ana · Arush · Grayson · Ivan · Tyler
 
-## Status at a glance
+Chicago tests its Lake Michigan beaches every morning and posts a swim advisory when bacteria
+exceed the EPA limit, but the lab result arrives hours later. We cleaned the City of Chicago lab
+and weather data in Python and asked whether weather can warn a swimmer earlier. Rain in the
+previous 48 hours is a real but modest warning sign, onshore wind matters less, and the two lab
+methods disagree sharply.
 
-| Phase | State | Branch | Tag | What is finished |
-|---|---|---|---|---|
-| Phase 1 — data foundation | **Complete** | `phase-1` | `phase-1-complete` | Raw-to-clean pipeline, processed CSVs, project plan, contribution matrix |
-| Phase 2 — analysis and writing | **Complete** | `phase-2` | `phase-2-complete` | Q1–Q5, model, 9 figures, report, slides |
-| Phase 3 — final review | **Complete** | `main`, `phase-3` | `phase-3-complete`, `v1.0.0` | Final QA, 10:40 rehearsal plan, speaker script, peer-feedback worksheet |
+---
 
-Last updated: **November 27, 2026**
+## Files to submit
 
-`main` is the final version and contains everything. `phase-3`, `phase-3-complete`, and
-`v1.0.0` mark the Phase 3 review snapshot; `main` has later presentation polish (slide layout,
-memes, contribution record) on top of it. `phase-2` is frozen after the Phase 2 analysis and writing. `phase-1` is deliberately
-smaller: it stops after cleaning and validation.
+The assignment asks for four things. Every file below is already final: the notebook has been
+run, and all plots and outputs are saved in it. Upload each file on its own — **do not zip the
+data files.**
 
-## Where everything lives
+| # | What the assignment asks for | File |
+|---|---|---|
+| 1 | Jupyter Notebook report (`.ipynb`) | [`analysis/DAT301_Project2.ipynb`](analysis/DAT301_Project2.ipynb) |
+| 2 | HTML / PDF version | [`analysis/DAT301_Project2.html`](analysis/DAT301_Project2.html) and [`docs/report.pdf`](docs/report.pdf) |
+| 3 | All data files, one by one | [`data/raw/beach_lab_data.csv`](data/raw/beach_lab_data.csv) |
+| | | [`data/raw/beach_weather_stations.csv`](data/raw/beach_weather_stations.csv) |
+| | | [`data/processed/clean_dna_with_weather.csv`](data/processed/clean_dna_with_weather.csv) |
+| | | [`data/processed/dna_clean.csv`](data/processed/dna_clean.csv) |
+| | | [`data/processed/culture_clean.csv`](data/processed/culture_clean.csv) |
+| | | [`data/processed/daily_weather.csv`](data/processed/daily_weather.csv) |
+| 4 | Presentation slides, prepared separately | [`docs/slides.pdf`](docs/slides.pdf) |
 
-The report, slides, figures, and key-results files are present on `main`, `phase-2`, and
-`phase-3`. The `phase-1` branch stops after the cleaning notebook, processed data, and plan
-documents.
+**How to download a file from GitHub:** click the file name, then click the download button
+(the arrow icon, top right of the file view). For the CSVs, use the download button rather than
+copying the text.
 
-- **Executed notebook:** `analysis/DAT301_Project2.ipynb`
-- **HTML export:** `analysis/DAT301_Project2.html`
-- **Report:** `docs/report.pdf` and `docs/report.tex`
-- **Slides:** `docs/slides.pdf` and `docs/slides.tex`
-- **Project plan and contributions:** `docs/project_plan.pdf`, `docs/contributions.pdf`
-- **Phase 3 review:** `docs/phase3_final.pdf`
-- **Speaker script:** `docs/presentation_script.pdf`
-- **Figure style guide:** `docs/figure_style.pdf`
-- **Presentation outline:** `docs/slide_outline.md`
-- **Fact-check checklist:** `docs/tyler_factcheck_checklist.md`
-- **Peer-feedback worksheet:** `docs/peer_feedback_worksheet.pdf`
-- **Figures:** `figures/` — nine PNG files
-- **Processed data:** `data/processed/` — five CSV files
-- **Key results:** `docs/key_results.json` and `tables/logit_odds_ratios.csv`
+The two `data/raw` files are the original City of Chicago downloads. The four
+`data/processed` files are the cleaned tables the notebook builds from them;
+`clean_dna_with_weather.csv` is our Project 1 table, which the notebook uses as a check.
 
-## Phase contents
+---
 
-### Phase 1 — data foundation
+## Presentation
 
-- Loads both raw Chicago data files.
-- Repairs dates, beach aliases, coordinates, and missing values.
-- Builds daily rain, temperature, and vector-averaged morning wind.
-- Saves the cleaned DNA, culture, and weather tables.
-- Reproduces the Project 1 DNA advisory rate as a validation check.
-- Includes the project plan and contribution matrix.
-- Does **not** include the question analysis, figures, report, or slides.
+- **When:** Group 2 presents on **Tuesday, December 1, 2026**. Everyone must also attend
+  **Thursday, December 3**.
+- **Slides:** [`docs/slides.pdf`](docs/slides.pdf) — 14 slides, about 10:40 of speaking.
+- **What to say:** [`docs/presentation_script.pdf`](docs/presentation_script.pdf) — each
+  person's part, timing, and the one sentence about your own contribution.
 
-### Phase 2 — analysis and writing
+| Speaker | Slides | Time | Topic |
+|---|---|---|---|
+| Arush | 1–3 | 1:00 | The question and the data |
+| Ana | 3–4 | 2:05 | Cleaning and Q1 (which beaches are riskiest) |
+| Arush | 5–6 | 1:20 | Q2 (rain and the 48-hour lag) |
+| Grayson | 7 | 2:05 | Q3 (onshore wind) |
+| Ivan | 8 | 2:05 | Q4 (the two lab tests disagree) |
+| Tyler | 9–14 | 2:05 | Q5, the model, conclusions, and questions |
 
-- Answers all five research questions.
-- Adds the multivariable logistic model and rain-threshold ROC analysis.
-- Produces nine figures and the odds-ratio table.
-- Compiles the 10-page report and 14-slide deck.
-- Exports the executed notebook to HTML.
+---
 
-### Phase 3 — final review
+## Peer feedback
 
-- Final integration and QA checklist.
-- 10:40 presentation run of show and rehearsal protocol.
-- Speaker-by-speaker script with question drill.
-- Blank confidential peer-feedback worksheet.
-- Final repository tags.
+Each person emails **their own** confidential peer-feedback form to `neha.joshi.2@asu.edu` by
+**Monday, December 7, 2026**. Do not send one form for the group, and do not share your answers
+with teammates or post them here.
 
-## Reproduce
+---
 
-```bash
-git checkout main
-make all
-```
+## Who did what
 
-`make all` executes the notebook, rebuilds the presentation memes from the results, exports the
-HTML, and compiles all seven PDFs. The project uses
-only the Python scientific stack and a LaTeX installation.
+| Member | Owns | Role |
+|---|---|---|
+| Ana | Weather cleaning and Q1 | Data steward |
+| Arush | Q2 and Q5, the model, the slides | Analysis, code review, and repository |
+| Grayson | Q3 and the figure style | Visualization |
+| Ivan | Q4, report structure, and citations | Report and citations |
+| Tyler | Presents Q5 and conclusions | Fact-check and verification |
 
-## Branches and tags
+Details: [`docs/contributions.pdf`](docs/contributions.pdf). Grayson's figure style guide is
+[`docs/figure_style.pdf`](docs/figure_style.pdf); Tyler's presentation outline is
+[`docs/slide_outline.md`](docs/slide_outline.md) and his fact-check list is
+[`docs/tyler_factcheck_checklist.md`](docs/tyler_factcheck_checklist.md).
+
+---
+
+## What is in this repository
 
 ```text
-main                 final version (Phase 3 plus presentation polish)
-phase-3              Phase 3 review snapshot
-phase-2              Phase 2 snapshot
-phase-1              completed Phase 1 only
-phase-1-complete     tag for Phase 1
-phase-2-complete     tag for Phase 2
-phase-3-complete     tag for Phase 3
-v1.0.0               Phase 3 release tag
+analysis/    the notebook and its HTML export            ← main report
+data/raw/    the two original City of Chicago files
+data/processed/  cleaned tables produced by the notebook
+figures/     the nine plots (and the slide memes)
+tables/      model odds ratios
+docs/        report, slides, speaker script, contributions, and their LaTeX sources
+scripts/     helper scripts used to build the notebook and memes
 ```
 
-## Remaining live actions
+## Data sources
 
-Two items are calendar actions rather than repository artifacts:
+1. City of Chicago. *Beach Lab Data.* Chicago Data Portal, dataset `2ivx-z93u`.
+   <https://data.cityofchicago.org/d/2ivx-z93u>
+2. City of Chicago. *Beach Weather Stations — Automated Sensors.* Chicago Data Portal, dataset
+   `k7hf-8y75`. <https://data.cityofchicago.org/d/k7hf-8y75>
+3. U.S. Environmental Protection Agency. *2012 Recreational Water Quality Criteria.*
+   EPA-820-F-12-061.
 
-1. Group 2 presents on Tuesday, December 1; attend both December 1 and December 3.
-2. Each member emails their own confidential peer-feedback form to
-   `neha.joshi.2@asu.edu` by **December 7, 2026**. Responses are not committed to this repo.
+## Rebuilding everything (optional, for whoever runs the code)
 
-Do not add collaborators to this repository. It is the private answer key, separate from the
-shared team scaffold at `DAT301-Project2`.
+You do not need this to submit. It re-runs the notebook and rebuilds every PDF from scratch.
+It needs Python 3 and a LaTeX installation.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make all
+```
