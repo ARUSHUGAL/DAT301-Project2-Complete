@@ -1,84 +1,188 @@
-\documentclass[aspectratio=169,11pt,t]{beamer}
-\usetheme{Madrid}
-\usecolortheme{default}
+\documentclass[aspectratio=169,11pt,t,xcolor=table]{beamer}
+\usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage[sfdefault]{FiraSans}
+\usefonttheme{professionalfonts}
+\usepackage[italic]{mathastext}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{tikz}
 \graphicspath{{../figures/}{../figures/memes/}}
-\setbeamertemplate{itemize items}[circle]
-\setbeamerfont{frametitle}{size=\large,series=\bfseries}
 
-% One footer for every slide: presenter on the left, slide number on the right.
+% ---------------------------------------------------------------- ASU palette
+\definecolor{asumaroon}{HTML}{8C1D40}
+\definecolor{asugold}{HTML}{FFC627}
+\definecolor{asugray}{HTML}{5C6670}
+\definecolor{asulight}{HTML}{F5F2EE}
+\definecolor{asugoldlight}{HTML}{FFF6DC}
+\definecolor{asuink}{HTML}{191919}
+
+\setbeamercolor{normal text}{fg=asuink}
+\setbeamercolor{structure}{fg=asumaroon}
+\setbeamercolor{alerted text}{fg=asumaroon}
+\setbeamercolor{block title}{bg=asumaroon,fg=white}
+\setbeamercolor{block body}{bg=asugoldlight,fg=asuink}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=0.95cm,text margin right=0.95cm}
+
+% ---------------------------------------------------------------- fonts
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+
+% ---------------------------------------------------------------- bullets
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{asumaroon}\rule{0.42em}{0.42em}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2ex}{\color{asugold}\rule{0.35em}{0.35em}}}
+\setlength{\leftmargini}{1.1em}
+
+% ---------------------------------------------------------------- helpers
+% Gold question tag used in frame titles and the agenda.
+\newcommand{\qtag}[1]{\tikz[baseline=(t.base)]\node[fill=asugold,rounded corners=2.5pt,
+  inner xsep=4pt,inner ysep=2.5pt,text=asumaroon,font=\bfseries\normalsize](t){#1};\hspace{0.45em}}
+% Large number card.
+\newcommand{\statcard}[2]{\tikz\node[fill=asulight,rounded corners=4pt,minimum width=3.15cm,
+  minimum height=1.3cm,inner sep=3pt,align=center]{{\LARGE\bfseries\color{asumaroon}#1}\\[2pt]
+  {\scriptsize\color{asugray}#2}};}
+% Small caps-style label above a column.
+\newcommand{\kicker}[1]{{\scriptsize\bfseries\color{asugray}\MakeUppercase{#1}}\par\vspace{0.25em}}
+\newcommand{\hl}[1]{{\bfseries\color{asumaroon}#1}}
+
+% ---------------------------------------------------------------- background
+\newif\ifmaroonslide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \ifmaroonslide
+      \fill[asumaroon] (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[asugold] (0,0) rectangle (0.32cm,\paperheight);
+      \fill[asugold] (0,0) rectangle (\paperwidth,0.09cm);
+    \else
+      \fill[asumaroon] (0,\paperheight-0.16cm) rectangle (\paperwidth,\paperheight);
+      \fill[asugold] (0,\paperheight-0.22cm) rectangle (\paperwidth,\paperheight-0.16cm);
+      \draw[asulight,line width=0.6pt] (0.95cm,0.62cm) -- (\paperwidth-0.95cm,0.62cm);
+    \fi
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- frame title
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55em}%
+  {\usebeamerfont{frametitle}\color{asumaroon}\insertframetitle\par}%
+  \vspace{-0.35em}{\color{asugold}\rule{1.6cm}{2.2pt}}\par\vspace{-0.6em}}
+
+% ---------------------------------------------------------------- footer
 \newcommand{\thepresenter}{}
 \newcommand{\presenter}[1]{\renewcommand{\thepresenter}{#1}}
 \setbeamertemplate{footline}{%
+  \ifmaroonslide\else
   \leavevmode\hbox to \paperwidth{%
-    \hspace*{1.2em}{\scriptsize\color{gray}\thepresenter}\hfill
-    {\scriptsize\color{gray}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}}%
-  \vspace*{0.6em}}
-
-\title[Chicago Beach Water Quality]{Is It Safe to Swim?}
-\subtitle{Bacteria, Rain, and Wind at Chicago Beaches}
-\author{Ana \and Arush \and Grayson \and Ivan \and Tyler}
-\institute{DAT 301 $\cdot$ Project 2 $\cdot$ Fall 2026}
-\date{}
+    \hspace*{0.95cm}{\scriptsize\color{asugray}\thepresenter}\hfill
+    {\scriptsize\color{asugray}Is It Safe to Swim? \quad$\cdot$\quad DAT 301}\hfill
+    {\scriptsize\bfseries\color{asumaroon}\insertframenumber\,/\,\inserttotalframenumber}%
+    \hspace*{0.95cm}}%
+  \vspace*{0.3cm}\fi}
 
 \begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
+% ================================================================ 1 title
+\maroonslidetrue
 \presenter{Presenter: Arush}
-\begin{frame}[c]
-\titlepage
-\end{frame}
+\begin{frame}[plain,c]
+\begin{columns}[c]
+\begin{column}{0.66\textwidth}
+\hspace*{0.4cm}\begin{minipage}{\linewidth}
+{\footnotesize\bfseries\color{asugold}DAT 301 \quad$\cdot$\quad PROJECT 2 \quad$\cdot$\quad FALL 2026}
+\vspace{0.7em}
 
+{\fontsize{30}{34}\selectfont\bfseries\color{white}Is It Safe to Swim?}
+\vspace{0.5em}
+
+{\color{asugold}\rule{2.2cm}{3pt}}
+\vspace{0.6em}
+
+{\large\color{white}Bacteria, rain, and wind at Chicago beaches}
+\vspace{1.6em}
+
+{\small\color{white}Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}\\[0.3em]
+{\scriptsize\color{white!75!asumaroon}Arizona State University}
+\end{minipage}
+\end{column}
+\begin{column}{0.30\textwidth}
+\centering
+\begin{tikzpicture}
+\foreach \q/\t [count=\i] in {Q1/Beaches,Q2/Rain,Q3/Wind,Q4/Lab tests,Q5/Time} {
+  \node[fill=white!12!asumaroon,draw=asugold,line width=0.6pt,rounded corners=3pt,
+        minimum width=3.2cm,minimum height=0.62cm,anchor=west,font=\small,text=white]
+    at (0,-\i*0.78) {\textbf{\color{asugold}\q}\quad\t};
+}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+\maroonslidefalse
+
+% ================================================================ 2 question
 \presenter{Presenter: Arush \quad$\cdot$\quad the question}
 \begin{frame}{The question}
-\vspace{0.4em}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
 \begin{itemize}
-\setlength{\itemsep}{0.4em}
+\setlength{\itemsep}{0.7em}
 \item Chicago samples its beaches every morning and posts a swim advisory when indicator
       bacteria exceed the EPA threshold.
-\item The flag is based on one grab sample, and the lab result arrives hours later.
-\item Can the weather tell a swimmer anything useful before the result?
+\item The flag is based on one grab sample, and the lab result arrives \hl{hours later}.
+\item Can the weather tell a swimmer anything useful \hl{before} the result?
 \end{itemize}
-\vspace{1.2em}
-\begin{block}{Five questions}
-\begin{tabular}{@{}ll@{}}
-Q1 Which beaches are riskiest? & Q4 Do the two lab tests agree?\\
-Q2 Does rain raise risk? & Q5 Has risk changed over time?\\
-Q3 Does onshore wind matter? & \\
-\end{tabular}
-\end{block}
-\end{frame}
-
-\presenter{Presenters: Arush (data sources) \quad$\cdot$\quad Ana (cleaning repairs)}
-\begin{frame}{Data and cleaning in one slide}
-\vspace{0.4em}
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\textbf{Lab data} (\texttt{2ivx-z93u})\\
-34,967 rows $\rightarrow$ 17,575 DNA tests and 17,586 culture tests.
-\vspace{0.8em}
-
-\textbf{Weather} (\texttt{k7hf-8y75})\\
-211,060 hourly rows from three lakefront stations $\rightarrow$ 4,209 daily records.
-\vspace{0.8em}
-
-\textbf{Thresholds}\\
-235 CFU/100\,mL (culture, \emph{E.~coli})\\
-1,000 CCE/100\,mL (DNA, enterococci)
 \end{column}
 \begin{column}{0.44\textwidth}
-\textbf{Repairs that matter}
+\kicker{Five questions}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}ll@{}}
+\qtag{Q1} & Which beaches are riskiest?\\
+\qtag{Q2} & Does rain raise risk?\\
+\qtag{Q3} & Does onshore wind matter?\\
+\qtag{Q4} & Do the two lab tests agree?\\
+\qtag{Q5} & Has risk changed over time?\\
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================ 3 data
+\presenter{Presenters: Arush (data sources) \quad$\cdot$\quad Ana (cleaning repairs)}
+\begin{frame}{Data and cleaning in one slide}
+\vspace{0.3em}
+\centering
+\statcard{34,967}{raw lab rows}\hfill
+\statcard{17,575}{DNA tests}\hfill
+\statcard{17,586}{culture tests}\hfill
+\statcard{4,209}{daily weather records}
+\vspace{0.7em}
+
+\raggedright
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\small
+\kicker{Sources}
+Chicago Data Portal: beach lab data ({\footnotesize\texttt{2ivx-z93u}}) and beach weather stations ({\footnotesize\texttt{k7hf-8y75}}), 211,060 hourly rows
+\vspace{0.6em}
+
+\kicker{Advisory thresholds}
+Culture (\emph{E.~coli}): 235 CFU/100\,mL\\
+DNA (enterococci): 1,000 CCE/100\,mL
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\kicker{Repairs that matter}
 \begin{itemize}
-\setlength{\itemsep}{0.2em}
-\item 376 rows with no beach
-\item 31 two-digit years
-\item 3 beach alias pairs
-\item 176 capped culture readings
+\setlength{\itemsep}{0.05em}
+\item 376 rows with no beach; 31 two-digit years
+\item 3 beach alias pairs merged
+\item 176 capped culture readings flagged
 \item Foster wind sensor stuck from 2021
 \item Wind averaged as a vector, not a scalar
 \end{itemize}
@@ -86,258 +190,293 @@ Q3 Does onshore wind matter? & \\
 \end{columns}
 \end{frame}
 
+% ================================================================ 4 Q1
 \presenter{Presenter: Ana \quad$\cdot$\quad Q1}
-\begin{frame}{Q1 --- the risk is not evenly distributed}
+\begin{frame}{\qtag{Q1}The risk is not evenly distributed}
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
 \centering
 \includegraphics[width=\textwidth]{fig01_advisory_by_beach.png}
 \end{column}
-\begin{column}{0.42\textwidth}
-\footnotesize
+\begin{column}{0.41\textwidth}
+\small
 \begin{itemize}
-\setlength{\itemsep}{0pt}
-\item Citywide DNA advisory rate: \textbf{6.98\%}.
-\item Humboldt 24.4\%; Rogers 16.1\%; 63rd Street 13.4\%.
-\item Lowest: Foster 1.6\%, Oak Street 1.9\%.
-\item Median level and advisory rate: $\rho=0.77$.
+\setlength{\itemsep}{0.1em}
+\item Citywide DNA advisory rate: \hl{6.98\%}.
+\item Humboldt \hl{24.4\%}; Rogers 16.1\%; 63rd St 13.4\%.
+\item Lowest: Foster 1.6\%, Oak St 1.9\%.
+\item Median level vs.\ rate: $\rho=0.77$.
 \end{itemize}
-\vspace{0.4em}
+\vspace{0.5em}
 \centering
-\includegraphics[height=0.40\textheight]{meme_q1_expectation.png}
+\includegraphics[height=0.38\textheight]{meme_q1_expectation.png}
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 5 Q2
 \presenter{Presenter: Arush \quad$\cdot$\quad Q2}
-\begin{frame}{Q2 --- rain in the previous 48 hours}
+\begin{frame}{\qtag{Q2}Rain in the previous 48 hours}
 \vspace{0.3em}
 \begin{columns}[T]
-\begin{column}{0.54\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{fig02_rain_category.png}
 \end{column}
-\begin{column}{0.43\textwidth}
-\textbf{Dose--response}\\
-Dry 5.6\% $\rightarrow$ light 7.5\% $\rightarrow$ moderate 7.5\% $\rightarrow$ heavy 9.7\%.\\[0.3em]
-$\chi^2_3=59.5$, $p=7.4\times 10^{-13}$.
-\vspace{1em}
+\begin{column}{0.41\textwidth}
+\small
+\kicker{Dose--response}
+Dry 5.6\% $\rightarrow$ light 7.5\% $\rightarrow$ moderate 7.5\% $\rightarrow$
+\hl{heavy 9.7\%}\\[0.2em]
+$\chi^2_3=59.5$, $p=7.4\times 10^{-13}$
+\vspace{0.9em}
 
-\textbf{Timing}\\
-Wet-vs-dry odds ratio:\\
-lag 0: 1.38 \quad lag 1: \textbf{1.80}\\
-lag 2: 1.14 \quad lag 3: 0.98
-\vspace{1em}
+\kicker{Wet-vs-dry odds ratio by lag}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+lag 0 & lag 1 & lag 2 & lag 3\\
+1.38 & \hl{1.80} & 1.14 & 0.98\\
+\end{tabular}
+\vspace{0.9em}
 
 The flag should look back two days, not just at today's sky.
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 6 Q2 lag
 \presenter{Presenter: Arush \quad$\cdot$\quad Q2}
-\begin{frame}{Q2 --- the lag is the story}
+\begin{frame}{\qtag{Q2}The lag is the story}
 \begin{columns}[T]
-\begin{column}{0.56\textwidth}
+\begin{column}{0.58\textwidth}
 \centering
-\includegraphics[width=\textwidth]{fig03_rain_lag_odds.png}
-\end{column}
-\begin{column}{0.42\textwidth}
+\includegraphics[width=0.86\textwidth]{fig03_rain_lag_odds.png}
+\vspace{0.1em}
+
+\raggedright
 \small
 \begin{itemize}
-\setlength{\itemsep}{0.15em}
-\item Strongest association one day before sampling.
+\setlength{\itemsep}{0.05em}
+\item Strongest association \hl{one day before} sampling.
 \item Adjusted rain OR: 1.013 per mm, 1.139 per 10\,mm.
 \item Rain alone is a weak day-level screen: AUC $=0.57$.
 \end{itemize}
-\vspace{0.4em}
+\end{column}
+\begin{column}{0.38\textwidth}
 \centering
-\includegraphics[height=0.40\textheight]{meme_q2_lag.png}
+\includegraphics[height=0.70\textheight]{meme_q2_lag.png}
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 7 Q3
 \presenter{Presenter: Grayson \quad$\cdot$\quad Q3}
-\begin{frame}{Q3 --- wind alone is not a strong signal}
+\begin{frame}{\qtag{Q3}Wind alone is not a strong signal}
 \vspace{0.3em}
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
 \centering
 \includegraphics[width=\textwidth]{fig04_wind_by_region.png}
 \end{column}
-\begin{column}{0.41\textwidth}
-\textbf{Crude}\\
-Offshore 7.05\% vs.\ onshore 7.12\%; $p=0.91$.
-\vspace{0.8em}
+\begin{column}{0.40\textwidth}
+\small
+\kicker{Crude}
+Offshore 7.05\% vs.\ onshore 7.12\%; $p=0.91$
+\vspace{0.7em}
 
-\textbf{Interaction with rain}\\
-Onshore + wet 48 h: 10.6\%\\
+\kicker{Interaction with rain}
+Onshore + wet 48 h: \hl{10.6\%}\\
 Offshore + wet 48 h: 8.4\%
-\vspace{0.8em}
+\vspace{0.7em}
 
-\textbf{Adjusted}\\
-Onshore OR 1.33 (1.13--1.57); 1.38 without Humboldt.
-\vspace{0.8em}
+\kicker{Adjusted}
+Onshore OR \hl{1.33} (1.13--1.57); 1.38 without Humboldt
+\vspace{0.7em}
 
 Secondary and model-dependent, not a stand-alone warning.
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 8 Q4
 \presenter{Presenter: Ivan \quad$\cdot$\quad Q4}
-\begin{frame}{Q4 --- the two lab tests disagree}
+\begin{frame}{\qtag{Q4}The two lab tests disagree}
 \begin{columns}[T]
 \begin{column}{0.46\textwidth}
 \centering
-\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{fig05_culture_vs_dna.png}
+\includegraphics[height=0.72\textheight,width=\textwidth,keepaspectratio]{fig05_culture_vs_dna.png}
 \end{column}
-\begin{column}{0.51\textwidth}
+\begin{column}{0.50\textwidth}
 \small
-677 beach-days with both tests (2015--2016).\\[0.2em]
-Agreement 78.9\%; $\kappa=0.216$ (fair).\\
-McNemar $p=1.8\times10^{-24}$.
-\vspace{0.4em}
+677 beach-days with both tests (2015--2016)\\
+Agreement 78.9\%; $\kappa=$ \hl{0.216} (fair)\\
+McNemar $p=1.8\times10^{-24}$
+\vspace{0.5em}
 
 \centering
-\includegraphics[height=0.40\textheight]{meme_q4_same_days.png}
-\vspace{0.3em}
+\includegraphics[height=0.38\textheight]{meme_q4_same_days.png}
+\vspace{0.4em}
 
 \raggedright
-Advisory counts before and after the 2016 switch are not interchangeable.
+Advisory counts before and after the 2016 switch are \hl{not interchangeable}.
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 9 Q5
 \presenter{Presenter: Tyler \quad$\cdot$\quad Q5}
-\begin{frame}{Q5 --- time and season}
+\begin{frame}{\qtag{Q5}Time and season}
 \centering
-\includegraphics[width=0.96\textwidth]{fig06_time_patterns.png}
-\begin{itemize}
+\includegraphics[width=0.84\textwidth]{fig06_time_patterns.png}
+\raggedright
 \small
-\item Yearly rates range from 2.3\% (2023) to 14.6\% (2018); trend $\rho=-0.47$, $p=0.14$.
-\item July is the highest month (8.6\%); May the lowest (5.1\%).
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item Yearly rates range from 2.3\% (2023) to \hl{14.6\%} (2018); trend $\rho=-0.47$, $p=0.14$.
+\item July is the highest month (\hl{8.6\%}); May the lowest (5.1\%).
 \item Descriptive, not causal: method and sampling changed.
 \end{itemize}
 \end{frame}
 
+% ================================================================ 10 model
 \presenter{Presenter: Tyler \quad$\cdot$\quad model and ROC}
 \begin{frame}{What the model adds}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\vspace{0.6em}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Predictor & OR & $p$\\
-\midrule
-Rain (per mm) & 1.013 & $<0.001$\\
-Onshore wind & 1.333 & 0.001\\
-Temperature & 0.994 & 0.512\\
-Year (centered) & 0.884 & $<0.001$\\
-South Side & 2.136 & $<0.001$\\
-Humboldt & 7.705 & $<0.001$\\
-\bottomrule
-\end{tabular}
-\vspace{0.9em}
-
-Pseudo-$R^2=0.056$; $n=16{,}965$.
 \vspace{0.5em}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\rowcolor{asumaroon}\color{white}\bfseries Predictor & \color{white}\bfseries OR &
+  \color{white}\bfseries $p$\\
+Rain (per mm) & 1.013 & $<0.001$\\
+\rowcolor{asulight}Onshore wind & 1.333 & 0.001\\
+Temperature & 0.994 & 0.512\\
+\rowcolor{asulight}Year (centered) & 0.884 & $<0.001$\\
+South Side & 2.136 & $<0.001$\\
+\rowcolor{asulight}Humboldt & 7.705 & $<0.001$\\
+\end{tabular}
+\vspace{0.8em}
 
-Rain is associated with risk, but weak at the day level.
+\small
+Pseudo-$R^2=0.056$; $n=16{,}965$\\[0.3em]
+Rain is associated with risk, but \hl{weak at the day level}.
 \end{column}
 \begin{column}{0.48\textwidth}
 \centering
-\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{fig08_rain_roc.png}
+\includegraphics[height=0.70\textheight,width=\textwidth,keepaspectratio]{fig08_rain_roc.png}
 \end{column}
 \end{columns}
 \end{frame}
 
+% ================================================================ 11 conclusions
 \presenter{Presenter: Tyler \quad$\cdot$\quad conclusions}
 \begin{frame}{Conclusions}
-\vspace{0.4em}
-\begin{enumerate}
-\setlength{\itemsep}{0.5em}
-\item \textbf{Risk clusters by beach and region.} Humboldt is an inland outlier; the stable
-      high-volume beaches are 63rd Street, Montrose, and Calumet.
-\item \textbf{Rain in the prior 48 hours is the clearest modifiable signal.} The effect peaks at
-      lag 1 and is modest at the individual-day level.
-\item \textbf{Onshore wind is secondary.} The crude association is null; the adjusted OR is
-      1.33 and sensitive to specification.
-\item \textbf{The two lab methods disagree.} $\kappa=0.22$; culture flags far more days than DNA.
-      Do not pool advisory counts across 2016.
-\item \textbf{Time trends are descriptive.} No significant yearly trend; July is the highest
-      month.
-\end{enumerate}
+\vspace{0.5em}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l p{12.2cm}@{}}
+\qtag{Q1} & \textbf{Risk clusters by beach and region.} Humboldt is an inland outlier; the stable
+  high-volume beaches are 63rd Street, Montrose, and Calumet.\\
+\qtag{Q2} & \textbf{Rain in the prior 48 hours is the clearest modifiable signal.} The effect
+  peaks at lag 1 and is modest at the individual-day level.\\
+\qtag{Q3} & \textbf{Onshore wind is secondary.} The crude association is null; the adjusted OR
+  is 1.33 and sensitive to specification.\\
+\qtag{Q4} & \textbf{The two lab methods disagree.} $\kappa=0.22$; culture flags far more days
+  than DNA. Do not pool advisory counts across 2016.\\
+\qtag{Q5} & \textbf{Time trends are descriptive.} No significant yearly trend; July is the
+  highest month.\\
+\end{tabular}
 \end{frame}
 
+% ================================================================ 12 limitations
 \presenter{Presenter: Tyler \quad$\cdot$\quad limitations and next steps}
 \begin{frame}{Limitations and what we would do next}
-\vspace{0.3em}
+\vspace{0.4em}
 \begin{columns}[T]
-\begin{column}{0.48\textwidth}
+\begin{column}{0.47\textwidth}
 \small
-\textbf{Limitations}
+\kicker{Limitations}
 \begin{itemize}
-\item Citywide weather, not beach-level currents.
+\setlength{\itemsep}{0.05em}
+\item Citywide weather, not beach currents.
 \item One morning grab sample per day.
 \item Culture readings capped near 2,420.
-\item Only 677 overlapping culture--DNA days.
-\item Observational model; omitted confounders.
+\item Only 677 culture--DNA overlap days.
+\item Observational; omitted confounders.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.47\textwidth}
 \small
-\textbf{Next steps}
+\kicker{Next steps}
 \begin{itemize}
+\setlength{\itemsep}{0.05em}
 \item Add turbidity, sewer overflows, and gull counts.
 \item Fit a beach-level hierarchical model.
-\item Test a 48-hour rain alert against real advisory outcomes.
+\item Test a 48-hour rain alert against real advisories.
 \item Build a public dashboard that labels the method switch.
 \end{itemize}
 \end{column}
 \end{columns}
-\vspace{1em}
+\vspace{0.5em}
 \begin{block}{For a swimmer}
 Check the official flag. After a wet day, assume the water may still be elevated the next
 morning. Rain is a warning, not a guarantee.
 \end{block}
 \end{frame}
 
+% ================================================================ 13 team
 \presenter{All presenters \quad$\cdot$\quad 10:40 total}
 \begin{frame}{Team and equal contribution}
-\vspace{0.4em}
+\vspace{0.5em}
 \centering
 \small
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lll@{}}
-\toprule
-Member & Owns & Functional lead\\
-\midrule
+\rowcolor{asumaroon}\color{white}\bfseries Member & \color{white}\bfseries Owns &
+  \color{white}\bfseries Functional lead\\
 Ana & Weather cleaning and Q1 & Data steward\\
-Arush & Q2 --- rain and lagged risk & Analysis, code review, and repository\\
+\rowcolor{asulight}Arush & Q2 --- rain and lagged risk & Analysis, code review, and repository\\
 Grayson & Q3 --- onshore wind & Visualization and figure style\\
-Ivan & Q4 and report & Report and citations\\
+\rowcolor{asulight}Ivan & Q4 and report & Report and citations\\
 Tyler & Q5 --- time and season & Slides and presentation outline\\
-\bottomrule
 \end{tabular}
-\vspace{1.2em}
+\vspace{1.1em}
 
-Each member: 20\% of the work, 22 of 110 hours, and a 2--3 minute segment.\\
+Each member: \hl{20\%} of the work, \hl{22 of 110 hours}, and a 2--3 minute segment.\\
 Ana and Ivan divided the Phase 1 cleaning and report work.
-\vspace{0.8em}
+\vspace{0.7em}
 
-Repo: \texttt{github.com/ARUSHUGAL/DAT301-Project2} (private)
+{\footnotesize\color{asugray}Repo: \texttt{github.com/ARUSHUGAL/DAT301-Project2} (private)}
 \end{frame}
 
+% ================================================================ 14 thanks
+\maroonslidetrue
 \presenter{}
-\begin{frame}[c]{Thank you --- questions}
-\centering
-{\Large Questions?}
-\vspace{1.6em}
+\begin{frame}[plain,c]
+\begin{columns}[c]
+\begin{column}{0.96\textwidth}
+\hspace*{0.4cm}\begin{minipage}{0.9\textwidth}
+{\fontsize{30}{34}\selectfont\bfseries\color{white}Questions?}
+\vspace{0.5em}
 
-\begin{block}{One-sentence takeaway}
-Rain in the previous 48 hours is a real but modest warning; the official advisory is still the
-decision, and the 2016 lab-method switch must be labeled in any long-run comparison.
-\end{block}
-\vspace{1.5em}
-{\small Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}
+{\color{asugold}\rule{2.2cm}{3pt}}
+\vspace{1em}
+
+\begin{tikzpicture}
+\node[draw=asugold,line width=0.8pt,rounded corners=4pt,inner sep=9pt,text width=12.2cm,
+      text=white,align=left,font=\normalsize]
+  {{\footnotesize\bfseries\color{asugold}ONE-SENTENCE TAKEAWAY}\\[4pt]
+   Rain in the previous 48 hours is a real but modest warning; the official advisory is still
+   the decision, and the 2016 lab-method switch must be labeled in any long-run comparison.};
+\end{tikzpicture}
+\vspace{1.4em}
+
+{\small\color{white}Ana \quad Arush \quad Grayson \quad Ivan \quad Tyler}\\[0.3em]
+{\scriptsize\color{white!75!asumaroon}DAT 301 \quad$\cdot$\quad Arizona State University
+\quad$\cdot$\quad Fall 2026}
+\end{minipage}
+\end{column}
+\end{columns}
 \end{frame}
+\maroonslidefalse
 
 \end{document}

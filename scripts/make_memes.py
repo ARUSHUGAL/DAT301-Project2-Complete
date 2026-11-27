@@ -28,7 +28,7 @@ if Path(IMPACT).exists():
 else:
     MEME_FONT = "DejaVu Sans"
 OUTLINE = [pe.withStroke(linewidth=4, foreground="black")]
-NAVY, RED, GREEN, GREY = "#1f2a6b", "#c53030", "#2f855a", "#4a5568"
+MAROON, GOLD, GREY = "#8C1D40", "#FFC627", "#5C6670"  # ASU maroon and gold
 
 
 def meme_text(ax, x, y, s, size, color="white", **kw):
@@ -53,7 +53,7 @@ fig, axes = plt.subplots(2, 1, figsize=(4.2, 3.2), facecolor="white")
 for ax, bg, head, body in [
     (axes[0], GREY, "EXPECTATION",
      "The riskiest Chicago beach\nis somewhere on Lake Michigan"),
-    (axes[1], NAVY, "REALITY",
+    (axes[1], MAROON, "REALITY",
      f"{top}: {top_rate:.1%} advisory days\nIt is an inland park site"),
 ]:
     ax.set_facecolor(bg)
@@ -67,27 +67,23 @@ fig.text(0.99, 0.005, f"Citywide DNA rate: {city:.2%}", ha="right", va="bottom",
 fig.subplots_adjust(hspace=0.06, left=0.01, right=0.99, top=0.99, bottom=0.05)
 save(fig, "meme_q1_expectation.png")
 
-# 2. Q2: reject today's sky, approve yesterday's rain (two-row approve/reject format).
+# 2. Q2: yesterday's rain is still watching you (peeking-from-behind-a-tree format).
 lag = K["rain_lag_or"]
-fig, axes = plt.subplots(2, 2, figsize=(4.4, 3.0), facecolor="white",
-                         gridspec_kw={"width_ratios": [1, 2.6]})
-rows = [
-    ("\u2717", RED, "Looking at today's\nsky before a swim", f"same-day OR {lag['0']:.2f}"),
-    ("\u2713", GREEN, "Looking at yesterday's\nrain gauge", f"lag-1 OR {lag['1']:.2f} (strongest)"),
-]
-for (icon_ax, text_ax), (icon, col, line, stat) in zip(axes, rows):
-    icon_ax.set_facecolor(col)
-    icon_ax.text(0.5, 0.5, icon, fontsize=46, color="white", ha="center", va="center",
-                 fontweight="bold", transform=icon_ax.transAxes, fontfamily="DejaVu Sans")
-    text_ax.set_facecolor("#f7fafc")
-    plain_text(text_ax, 0.06, 0.62, line, 12.5, fontweight="bold", va="center",
-               linespacing=1.1)
-    plain_text(text_ax, 0.06, 0.2, stat, 10.5, color=col, va="center", fontweight="bold")
-    for ax in (icon_ax, text_ax):
-        ax.set_xticks([]); ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_color("#cbd5e0")
-fig.subplots_adjust(hspace=0.04, wspace=0.03, left=0.01, right=0.99, top=0.99, bottom=0.01)
+photo = plt.imread(ROOT / "figures" / "memes" / "source" / "peeking.jpeg")
+fig = plt.figure(figsize=(3.6, 4.5), facecolor="white")
+head = fig.add_axes([0, 0.70, 1, 0.30])
+pic = fig.add_axes([0.04, 0.02, 0.92, 0.68])
+head.axis("off")
+head.text(0.04, 0.80, "Me: it's sunny today,", fontsize=13, fontweight="bold",
+          transform=head.transAxes, va="center")
+head.text(0.04, 0.55, "the lake must be fine", fontsize=13, fontweight="bold",
+          transform=head.transAxes, va="center")
+head.text(0.04, 0.22, f"Yesterday's rain (odds ratio {lag['1']:.2f}):", fontsize=12,
+          color=MAROON, fontweight="bold", transform=head.transAxes, va="center")
+pic.imshow(photo, interpolation="lanczos")
+pic.set_xticks([]); pic.set_yticks([])
+for sp in pic.spines.values():
+    sp.set_color("#d9d9d9")
 save(fig, "meme_q2_lag.png")
 
 # 3. Q4: same water, same days, very different verdicts.
@@ -106,7 +102,7 @@ top_ax = fig.add_subplot(gs[0, :])
 left = fig.add_subplot(gs[1, 0])
 right = fig.add_subplot(gs[1, 1])
 bot = fig.add_subplot(gs[2, :])
-for ax, bg in [(top_ax, "black"), (left, "#dd6b20"), (right, "#2b6cb0"), (bot, "black")]:
+for ax, bg in [(top_ax, MAROON), (left, "#dd6b20"), (right, "#2b6cb0"), (bot, MAROON)]:
     ax.set_facecolor(bg)
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
