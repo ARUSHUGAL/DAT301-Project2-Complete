@@ -1,17 +1,26 @@
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,11pt,t]{beamer}
 \usetheme{Madrid}
 \usecolortheme{default}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
-\graphicspath{{../figures/}}
+\graphicspath{{../figures/}{../figures/memes/}}
 \setbeamertemplate{itemize items}[circle]
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+
+% One footer for every slide: presenter on the left, slide number on the right.
+\newcommand{\thepresenter}{}
+\newcommand{\presenter}[1]{\renewcommand{\thepresenter}{#1}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \hspace*{1.2em}{\scriptsize\color{gray}\thepresenter}\hfill
+    {\scriptsize\color{gray}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}}%
+  \vspace*{0.6em}}
+
 \title[Chicago Beach Water Quality]{Is It Safe to Swim?}
 \subtitle{Bacteria, Rain, and Wind at Chicago Beaches}
 \author{Ana \and Arush \and Grayson \and Ivan \and Tyler}
@@ -20,201 +29,201 @@
 
 \begin{document}
 
-\frame{\titlepage}
+\presenter{Presenter: Arush}
+\begin{frame}[c]
+\titlepage
+\end{frame}
 
+\presenter{Presenter: Arush \quad$\cdot$\quad the question}
 \begin{frame}{The question}
+\vspace{0.4em}
 \begin{itemize}
+\setlength{\itemsep}{0.4em}
 \item Chicago samples its beaches every morning and posts a swim advisory when indicator
       bacteria exceed the EPA threshold.
 \item The flag is based on one grab sample, and the lab result arrives hours later.
 \item Can the weather tell a swimmer anything useful before the result?
 \end{itemize}
-\vspace{0.6em}
+\vspace{1.2em}
 \begin{block}{Five questions}
-\small
-Q1 Which beaches are riskiest? \quad
-Q2 Does rain raise risk? \quad
-Q3 Does onshore wind matter?\\
-Q4 Do the two lab tests agree? \quad
-Q5 Has risk changed over time?
+\begin{tabular}{@{}ll@{}}
+Q1 Which beaches are riskiest? & Q4 Do the two lab tests agree?\\
+Q2 Does rain raise risk? & Q5 Has risk changed over time?\\
+Q3 Does onshore wind matter? & \\
+\end{tabular}
 \end{block}
-\vfill
-{\scriptsize Presenter: Arush \quad$\cdot$\quad 0:00--1:00}
 \end{frame}
 
+\presenter{Presenters: Arush (data sources) \quad$\cdot$\quad Ana (cleaning repairs)}
 \begin{frame}{Data and cleaning in one slide}
+\vspace{0.4em}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
-\small
 \textbf{Lab data} (\texttt{2ivx-z93u})\\
 34,967 rows $\rightarrow$ 17,575 DNA tests and 17,586 culture tests.
-\vspace{0.5em}
+\vspace{0.8em}
 
 \textbf{Weather} (\texttt{k7hf-8y75})\\
 211,060 hourly rows from three lakefront stations $\rightarrow$ 4,209 daily records.
-\vspace{0.5em}
+\vspace{0.8em}
 
 \textbf{Thresholds}\\
 235 CFU/100\,mL (culture, \emph{E.~coli})\\
 1,000 CCE/100\,mL (DNA, enterococci)
 \end{column}
 \begin{column}{0.44\textwidth}
-\small
 \textbf{Repairs that matter}
 \begin{itemize}
+\setlength{\itemsep}{0.2em}
 \item 376 rows with no beach
 \item 31 two-digit years
 \item 3 beach alias pairs
 \item 176 capped culture readings
 \item Foster wind sensor stuck from 2021
-\item wind averaged as a vector, not a scalar
+\item Wind averaged as a vector, not a scalar
 \end{itemize}
 \end{column}
 \end{columns}
-\vfill
-{\scriptsize Presenter: Arush \quad$\cdot$\quad data and pipeline}
 \end{frame}
 
+\presenter{Presenter: Ana \quad$\cdot$\quad Q1}
 \begin{frame}{Q1 --- the risk is not evenly distributed}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
 \centering
-\includegraphics[width=0.50\textwidth]{fig01_advisory_by_beach.png}
-\vspace{-0.8em}
-\begin{itemize}
+\includegraphics[width=\textwidth]{fig01_advisory_by_beach.png}
+\end{column}
+\begin{column}{0.42\textwidth}
 \footnotesize
+\begin{itemize}
 \setlength{\itemsep}{0pt}
 \item Citywide DNA advisory rate: \textbf{6.98\%}.
-\item Humboldt (inland site) 24.4\%; Rogers 16.1\%; 63rd Street 13.4\%.
+\item Humboldt 24.4\%; Rogers 16.1\%; 63rd Street 13.4\%.
 \item Lowest: Foster 1.6\%, Oak Street 1.9\%.
-\item Median level and advisory rate correlate at $\rho=0.77$.
+\item Median level and advisory rate: $\rho=0.77$.
 \end{itemize}
-\vspace{-0.1em}
-{\footnotesize\itshape Humboldt is an inland site. Lake Michigan has questions.}
-\vfill
-{\scriptsize Presenter: Ana \quad$\cdot$\quad cleaning and Q1}
+\vspace{0.4em}
+\centering
+\includegraphics[height=0.40\textheight]{meme_q1_expectation.png}
+\end{column}
+\end{columns}
 \end{frame}
 
+\presenter{Presenter: Arush \quad$\cdot$\quad Q2}
 \begin{frame}{Q2 --- rain in the previous 48 hours}
+\vspace{0.3em}
 \begin{columns}[T]
-\begin{column}{0.48\textwidth}
+\begin{column}{0.54\textwidth}
 \centering
-\includegraphics[width=0.94\textwidth]{fig02_rain_category.png}
+\includegraphics[width=\textwidth]{fig02_rain_category.png}
 \end{column}
-\begin{column}{0.48\textwidth}
-\small
+\begin{column}{0.43\textwidth}
 \textbf{Dose--response}\\
-Dry 5.6\% $\rightarrow$ light 7.5\% $\rightarrow$ moderate 7.5\% $\rightarrow$ heavy 9.7\%.
-\vspace{0.5em}
-
+Dry 5.6\% $\rightarrow$ light 7.5\% $\rightarrow$ moderate 7.5\% $\rightarrow$ heavy 9.7\%.\\[0.3em]
 $\chi^2_3=59.5$, $p=7.4\times 10^{-13}$.
-\vspace{0.9em}
+\vspace{1em}
 
 \textbf{Timing}\\
 Wet-vs-dry odds ratio:\\
 lag 0: 1.38 \quad lag 1: \textbf{1.80}\\
-lag 2: 1.14 \quad lag 3: 0.98.
-\vspace{0.3em}
+lag 2: 1.14 \quad lag 3: 0.98
+\vspace{1em}
 
 The flag should look back two days, not just at today's sky.
 \end{column}
 \end{columns}
-\vfill
-{\scriptsize Presenter: Arush \quad$\cdot$\quad Q2}
 \end{frame}
 
+\presenter{Presenter: Arush \quad$\cdot$\quad Q2}
 \begin{frame}{Q2 --- the lag is the story}
-\centering
-\includegraphics[width=0.56\textwidth]{fig03_rain_lag_odds.png}
-\vspace{-0.3em}
-\begin{itemize}
-\small
-\item Strongest association one day before sampling.
-\item Adjusted rain odds ratio: 1.013 per mm, 1.139 per 10\,mm.
-\item Rain alone is a weak day-level screen: AUC $=0.57$.
-\end{itemize}
-\vspace{0.1em}
-{\footnotesize\itshape Nobody: \quad Chicago rain: ``allow me to introduce myself.''}
-\vfill
-{\scriptsize Presenter: Arush \quad$\cdot$\quad Q2}
-\end{frame}
-
-\begin{frame}{Q3 --- wind alone is not a strong signal}
 \begin{columns}[T]
-\begin{column}{0.55\textwidth}
+\begin{column}{0.56\textwidth}
 \centering
-\includegraphics[width=\textwidth]{fig04_wind_by_region.png}
+\includegraphics[width=\textwidth]{fig03_rain_lag_odds.png}
 \end{column}
 \begin{column}{0.42\textwidth}
 \small
+\begin{itemize}
+\setlength{\itemsep}{0.15em}
+\item Strongest association one day before sampling.
+\item Adjusted rain OR: 1.013 per mm, 1.139 per 10\,mm.
+\item Rain alone is a weak day-level screen: AUC $=0.57$.
+\end{itemize}
+\vspace{0.4em}
+\centering
+\includegraphics[height=0.40\textheight]{meme_q2_lag.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\presenter{Presenter: Grayson \quad$\cdot$\quad Q3}
+\begin{frame}{Q3 --- wind alone is not a strong signal}
+\vspace{0.3em}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig04_wind_by_region.png}
+\end{column}
+\begin{column}{0.41\textwidth}
 \textbf{Crude}\\
 Offshore 7.05\% vs.\ onshore 7.12\%; $p=0.91$.
 \vspace{0.8em}
 
 \textbf{Interaction with rain}\\
 Onshore + wet 48 h: 10.6\%\\
-Offshore + wet 48 h: 8.4\%.
+Offshore + wet 48 h: 8.4\%
 \vspace{0.8em}
 
 \textbf{Adjusted}\\
 Onshore OR 1.33 (1.13--1.57); 1.38 without Humboldt.
-\vspace{0.5em}
+\vspace{0.8em}
 
-Secondary, model-dependent --- not a stand-alone warning.
+Secondary and model-dependent, not a stand-alone warning.
 \end{column}
 \end{columns}
-\vfill
-{\scriptsize Presenter: Grayson \quad$\cdot$\quad Q3}
 \end{frame}
 
+\presenter{Presenter: Ivan \quad$\cdot$\quad Q4}
 \begin{frame}{Q4 --- the two lab tests disagree}
 \begin{columns}[T]
-\begin{column}{0.52\textwidth}
+\begin{column}{0.46\textwidth}
 \centering
-\includegraphics[width=\textwidth]{fig05_culture_vs_dna.png}
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{fig05_culture_vs_dna.png}
 \end{column}
-\begin{column}{0.45\textwidth}
+\begin{column}{0.51\textwidth}
 \small
-\textbf{Corporate needs you to find the difference.}\\
-677 beach-days, both tests (2015--2016).
-\vspace{0.6em}
-
-\begin{tabular}{@{}lrr@{}}
-\toprule
- & Culture & DNA\\
-\midrule
-Advisory rate & 23.5\% & 6.5\%\\
-\bottomrule
-\end{tabular}
-\vspace{0.8em}
-
+677 beach-days with both tests (2015--2016).\\[0.2em]
 Agreement 78.9\%; $\kappa=0.216$ (fair).\\
 McNemar $p=1.8\times10^{-24}$.
-\vspace{0.8em}
+\vspace{0.4em}
 
+\centering
+\includegraphics[height=0.40\textheight]{meme_q4_same_days.png}
+\vspace{0.3em}
+
+\raggedright
 Advisory counts before and after the 2016 switch are not interchangeable.
 \end{column}
 \end{columns}
-\vfill
-{\scriptsize Presenter: Ivan \quad$\cdot$\quad Q4}
 \end{frame}
 
+\presenter{Presenter: Tyler \quad$\cdot$\quad Q5}
 \begin{frame}{Q5 --- time and season}
 \centering
-\includegraphics[width=0.9\textwidth]{fig06_time_patterns.png}
-\vspace{-0.3em}
+\includegraphics[width=0.96\textwidth]{fig06_time_patterns.png}
 \begin{itemize}
 \small
 \item Yearly rates range from 2.3\% (2023) to 14.6\% (2018); trend $\rho=-0.47$, $p=0.14$.
 \item July is the highest month (8.6\%); May the lowest (5.1\%).
 \item Descriptive, not causal: method and sampling changed.
 \end{itemize}
-\vfill
-{\scriptsize Presenter: Tyler \quad$\cdot$\quad Q5}
 \end{frame}
 
+\presenter{Presenter: Tyler \quad$\cdot$\quad model and ROC}
 \begin{frame}{What the model adds}
 \begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\small
+\begin{column}{0.48\textwidth}
+\vspace{0.6em}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Predictor & OR & $p$\\
@@ -227,24 +236,25 @@ South Side & 2.136 & $<0.001$\\
 Humboldt & 7.705 & $<0.001$\\
 \bottomrule
 \end{tabular}
-\vspace{0.7em}
+\vspace{0.9em}
 
-Pseudo-$R^2=0.056$; $n=16,965$.
+Pseudo-$R^2=0.056$; $n=16{,}965$.
 \vspace{0.5em}
 
-Rain is associated, but weak at the day level.
+Rain is associated with risk, but weak at the day level.
 \end{column}
-\begin{column}{0.46\textwidth}
+\begin{column}{0.48\textwidth}
 \centering
-\includegraphics[width=\textwidth]{fig08_rain_roc.png}
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{fig08_rain_roc.png}
 \end{column}
 \end{columns}
-\vfill
-{\scriptsize Presenter: Tyler \quad$\cdot$\quad model and ROC}
 \end{frame}
 
+\presenter{Presenter: Tyler \quad$\cdot$\quad conclusions}
 \begin{frame}{Conclusions}
+\vspace{0.4em}
 \begin{enumerate}
+\setlength{\itemsep}{0.5em}
 \item \textbf{Risk clusters by beach and region.} Humboldt is an inland outlier; the stable
       high-volume beaches are 63rd Street, Montrose, and Calumet.
 \item \textbf{Rain in the prior 48 hours is the clearest modifiable signal.} The effect peaks at
@@ -256,11 +266,11 @@ Rain is associated, but weak at the day level.
 \item \textbf{Time trends are descriptive.} No significant yearly trend; July is the highest
       month.
 \end{enumerate}
-\vfill
-{\scriptsize Presenter: Tyler \quad$\cdot$\quad conclusions}
 \end{frame}
 
+\presenter{Presenter: Tyler \quad$\cdot$\quad limitations and next steps}
 \begin{frame}{Limitations and what we would do next}
+\vspace{0.3em}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \small
@@ -287,13 +297,13 @@ Rain is associated, but weak at the day level.
 \vspace{1em}
 \begin{block}{For a swimmer}
 Check the official flag. After a wet day, assume the water may still be elevated the next
-morning. Rain is a warning, not a force field.
+morning. Rain is a warning, not a guarantee.
 \end{block}
-\vfill
-{\scriptsize Presenter: Tyler \quad$\cdot$\quad close}
 \end{frame}
 
+\presenter{All presenters \quad$\cdot$\quad 10:40 total}
 \begin{frame}{Team and equal contribution}
+\vspace{0.4em}
 \centering
 \small
 \begin{tabular}{@{}lll@{}}
@@ -301,26 +311,24 @@ morning. Rain is a warning, not a force field.
 Member & Owns & Functional lead\\
 \midrule
 Ana & Weather cleaning and Q1 & Data steward\\
-Arush & Q2 --- rain and lagged risk & Analysis and integration\\
+Arush & Q2 --- rain and lagged risk & Analysis, code review, and repository\\
 Grayson & Q3 --- onshore wind & Visualization and figure style\\
 Ivan & Q4 and report & Report and citations\\
 Tyler & Q5 --- time and season & Slides and presentation outline\\
 \bottomrule
 \end{tabular}
-\vspace{1em}
+\vspace{1.2em}
 
-Each member: 20\% of the work, 22 of 110 hours, and a 2--3 minute segment. Ana and Ivan divided
-the Phase 1 cleaning and report work.
+Each member: 20\% of the work, 22 of 110 hours, and a 2--3 minute segment.\\
+Ana and Ivan divided the Phase 1 cleaning and report work.
 \vspace{0.8em}
 
 Repo: \texttt{github.com/ARUSHUGAL/DAT301-Project2} (private)
-\vfill
-{\scriptsize All presenters \quad$\cdot$\quad 10:40 total}
 \end{frame}
 
-\begin{frame}{Thank you --- questions}
+\presenter{}
+\begin{frame}[c]{Thank you --- questions}
 \centering
-\vspace{1.2em}
 {\Large Questions?}
 \vspace{1.6em}
 

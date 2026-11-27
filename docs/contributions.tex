@@ -18,6 +18,7 @@
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 
 \begin{center}
@@ -58,7 +59,7 @@ Member & Question & Functional lead & Hours & Main artifacts\\
 Ana & Weather cleaning and Q1 & Data steward & 22 & Weather cleaning and daily aggregation,
   Q1 section, Figure 1, data dictionary\\
 Arush & Q2 --- rain and lagged risk & Analysis and integration & 22 & Q2 section, lag analysis,
-  logistic model, notebook integration\\
+  logistic model, notebook integration, code review, repository maintenance\\
 Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 3--4 and 9, figure
   style guide (\texttt{docs/figure\_style.pdf})\\
 Ivan & Q4 and report & Report and citations & 22 & Report skeleton, reference list, data
@@ -120,11 +121,13 @@ a missing-value audit.
 \subsection*{Arush --- analysis lead and Q2}
 
 \textbf{Owns:} the rain analysis, the lag odds ratios, the logistic model, the ROC curve, and
-the final notebook merge. Q2 asks whether rain in the prior 48 hours raises advisory risk and
+the final notebook merge, plus code review, debugging, and repository maintenance across the
+project. Q2 asks whether rain in the prior 48 hours raises advisory risk and
 whether the signal is immediate or delayed.
 
 \textbf{Deliverables:} notebook \S4 and \S8; Figures 2, 3, 7, and 8; the model coefficient
-table; the integrated notebook; the repository tag.
+table; the integrated notebook; review and fixes of the full codebase; the repository and its
+tags.
 
 \textbf{Definition of done:} the notebook runs end-to-end in a clean kernel, every headline
 number is written to \texttt{key\_results.json}, and the model's assumptions and limitations are
@@ -136,7 +139,7 @@ stated in the report.
 onshore wind raises risk and whether it compounds with rain.
 
 \textbf{Deliverables:} notebook \S5; Figures 4 and 9; the one-page figure style guide
-(\texttt{docs/figure\_style.pdf}); review of Ana's Q1 figure; final export of all nine figures at
+(\texttt{figure\_style.pdf}); review of Ana's Q1 figure; final export of all nine figures at
 200 dpi.
 
 \textbf{Definition of done:} every figure has a title, units, sample-size note where needed, a
@@ -161,7 +164,7 @@ clean-clone check. Q5 asks whether advisory risk changed across years and within
 season.
 
 \textbf{Deliverables:} notebook \S7; Figure 6; \texttt{slides.pdf}; the presentation outline
-(\texttt{docs/slide\_outline.md}); the reproducibility appendix; the final \texttt{make all} run;
+(\texttt{slide\_outline.md}); the reproducibility appendix; the final \texttt{make all} run;
 review of Arush's model section.
 
 \textbf{Definition of done:} a fresh clone plus \texttt{make all} reproduces the notebook, HTML,

@@ -558,14 +558,19 @@ colors = np.select(
     [GREEN, BLUE, ORANGE], default=GREY)
 ax.scatter(both.level_dna, both.level_culture, s=18, alpha=0.55, c=colors, linewidths=0)
 ax.set_xscale("log"); ax.set_yscale("log")
+ax.set_ylim(top=10000)  # headroom so the quadrant labels clear the capped culture readings
 ax.axvline(1000, color=RED, ls="--", lw=1.1)
 ax.axhline(235, color=RED, ls="--", lw=1.1)
 ax.set_xlabel("DNA reading (CCE/100 mL, log scale)")
 ax.set_ylabel("Culture reading (CFU/100 mL, log scale)")
 ax.set_title("Culture and DNA tests often disagree near the advisory lines")
-ax.text(1100, 260, "Both flag", fontsize=8, color=GREEN)
-ax.text(20, 6000, "DNA only", fontsize=8, color=BLUE)
-ax.text(3000, 30, "Culture only", fontsize=8, color=ORANGE)
+label_box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.85)
+ax.text(0.97, 0.97, f"Both flag ({int((both.advisory_dna & both.advisory_culture).sum())})",
+        transform=ax.transAxes, ha="right", va="top", fontsize=9, color=GREEN, bbox=label_box)
+ax.text(0.03, 0.97, f"Culture only ({culture_only})", transform=ax.transAxes,
+        ha="left", va="top", fontsize=9, color=ORANGE, bbox=label_box)
+ax.text(0.97, 0.03, f"DNA only ({dna_only})", transform=ax.transAxes,
+        ha="right", va="bottom", fontsize=9, color=BLUE, bbox=label_box)
 fig.tight_layout()
 fig.savefig(FIG / "fig05_culture_vs_dna.png", bbox_inches="tight")
 plt.show()

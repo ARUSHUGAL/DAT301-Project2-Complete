@@ -14,8 +14,9 @@
 
 Last updated: **November 27, 2026**
 
-`main` is the final Phase 3 snapshot and contains everything. `phase-3` points to the same
-commit. `phase-2` is frozen after the Phase 2 analysis and writing. `phase-1` is deliberately
+`main` is the final version and contains everything. `phase-3`, `phase-3-complete`, and
+`v1.0.0` mark the Phase 3 review snapshot; `main` has later presentation polish (slide layout,
+memes, contribution record) on top of it. `phase-2` is frozen after the Phase 2 analysis and writing. `phase-1` is deliberately
 smaller: it stops after cleaning and validation.
 
 ## Where everything lives
@@ -73,20 +74,21 @@ git checkout main
 make all
 ```
 
-`make all` executes the notebook, exports the HTML, and compiles all seven PDFs. The project uses
+`make all` executes the notebook, rebuilds the presentation memes from the results, exports the
+HTML, and compiles all seven PDFs. The project uses
 only the Python scientific stack and a LaTeX installation.
 
 ## Branches and tags
 
 ```text
-main                 final Phase 3 snapshot
-phase-3              same commit as main
+main                 final version (Phase 3 plus presentation polish)
+phase-3              Phase 3 review snapshot
 phase-2              Phase 2 snapshot
 phase-1              completed Phase 1 only
 phase-1-complete     tag for Phase 1
 phase-2-complete     tag for Phase 2
 phase-3-complete     tag for Phase 3
-v1.0.0               final release tag
+v1.0.0               Phase 3 release tag
 ```
 
 ## Remaining live actions
