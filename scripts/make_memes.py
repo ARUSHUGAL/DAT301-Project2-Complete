@@ -1,4 +1,4 @@
-"""Build the three presentation memes from the project's own results.
+"""Build the presentation memes from the project's own results.
 
 Every number on a meme is read from docs/key_results.json or recomputed from the processed
 CSVs, so the memes stay in sync with the notebook. Run after the notebook:
@@ -45,28 +45,6 @@ def save(fig, name):
     plt.close(fig)
 
 
-# 1. Q1: the riskiest "beach" is not on the lake.
-top = K["top_beach"]
-top_rate = K["top_beach_rate"]
-city = K["dna_advisory_rate"]
-fig, axes = plt.subplots(2, 1, figsize=(4.2, 3.2), facecolor="white")
-for ax, bg, head, body in [
-    (axes[0], GREY, "EXPECTATION",
-     "The riskiest Chicago beach\nis somewhere on Lake Michigan"),
-    (axes[1], MAROON, "REALITY",
-     f"{top}: {top_rate:.1%} advisory days\nIt is an inland park site"),
-]:
-    ax.set_facecolor(bg)
-    ax.set_xticks([]); ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_visible(False)
-    meme_text(ax, 0.5, 0.74, head, 20)
-    meme_text(ax, 0.5, 0.32, body, 13, linespacing=1.15)
-fig.text(0.99, 0.005, f"Citywide DNA rate: {city:.2%}", ha="right", va="bottom", fontsize=7,
-         color="#4a5568")
-fig.subplots_adjust(hspace=0.06, left=0.01, right=0.99, top=0.99, bottom=0.05)
-save(fig, "meme_q1_expectation.png")
-
 # 2. Q2: yesterday's rain is still watching you (peeking-from-behind-a-tree format).
 lag = K["rain_lag_or"]
 photo = plt.imread(ROOT / "figures" / "memes" / "source" / "peeking.jpeg")
@@ -96,25 +74,93 @@ assert len(both) == K["overlap_n"], "overlap count no longer matches key_results
 cul_rate = both.advisory_culture.mean()
 dna_rate = both.advisory_dna.mean()
 
-fig = plt.figure(figsize=(4.4, 3.0), facecolor="white")
-gs = fig.add_gridspec(3, 2, height_ratios=[0.8, 2.2, 0.75], hspace=0.05, wspace=0.05)
-top_ax = fig.add_subplot(gs[0, :])
-left = fig.add_subplot(gs[1, 0])
-right = fig.add_subplot(gs[1, 1])
-bot = fig.add_subplot(gs[2, :])
-for ax, bg in [(top_ax, MAROON), (left, "#dd6b20"), (right, "#2b6cb0"), (bot, MAROON)]:
-    ax.set_facecolor(bg)
-    ax.set_xticks([]); ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_visible(False)
-meme_text(top_ax, 0.5, 0.5, f"SAME WATER. SAME {len(both)} DAYS.", 17)
-meme_text(left, 0.5, 0.68, "CULTURE", 18)
-meme_text(left, 0.5, 0.32, f"{cul_rate:.1%}\nunsafe", 17, linespacing=1.0)
-meme_text(right, 0.5, 0.68, "DNA", 18)
-meme_text(right, 0.5, 0.32, f"{dna_rate:.1%}\nunsafe", 17, linespacing=1.0)
-meme_text(bot, 0.5, 0.5, f"Agreement beyond chance: \u03ba = {K['kappa']:.2f}", 12.5)
-fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
-save(fig, "meme_q4_same_days.png")
+SRC = ROOT / "figures" / "memes" / "source"
+top = K["top_beach"]
+top_rate = K["top_beach_rate"]
 
-print(f"Wrote 3 memes to {OUT}")
+
+def caption_meme(image, caption, name, crop=None, width=3.6, size=12.5):
+    """Twitter-style meme: bold caption on white above the picture."""
+    img = plt.imread(SRC / image)
+    if crop:  # (top, bottom, left, right) as fractions of the image to keep
+        h, w = img.shape[:2]
+        t, bt, l, r = crop
+        img = img[int(t * h):int(bt * h), int(l * w):int(r * w)]
+    h, w = img.shape[:2]
+    lines = caption.count("\n") + 1
+    cap_h = size / 72 * 1.3 * lines + 0.22
+    pic_h = width * h / w
+    fig = plt.figure(figsize=(width, pic_h + cap_h), facecolor="white")
+    top = fig.add_axes([0, pic_h / (pic_h + cap_h), 1, cap_h / (pic_h + cap_h)])
+    top.axis("off")
+    top.text(0.04, 0.5, caption, fontsize=size, fontweight="bold", va="center", ha="left",
+             transform=top.transAxes, linespacing=1.25)
+    pic = fig.add_axes([0, 0, 1, pic_h / (pic_h + cap_h)])
+    pic.imshow(img, interpolation="lanczos")
+    pic.axis("off")
+    save(fig, name)
+
+
+# Slide 3: the raw data. Counts come from the notebook's cleaning section.
+caption_meme("log_with_bat.jpg",
+             "Me opening\n34,967 raw rows:",
+             "meme_data_log.png", width=2.4, size=28)
+
+# Slide 4: Q1.
+caption_meme("polite_cat.jpeg",
+             f"{top}: {top_rate:.1%}.\nNot even on the lake.",
+             "meme_q1_polite_cat.png", width=3.0, size=25)
+
+# Slide 7: Q3. Crop off the studio watermark in the bottom-right corner.
+caption_meme("sleeping_dragon.png",
+             f"Onshore wind alone (p = {K['wind_p']:.2f}):",
+             "meme_q3_sleeping.png", crop=(0, 0.90, 0, 1), width=3.6, size=20)
+
+# Slide 8: Q4.
+caption_meme("sue.jpeg",
+             f"DNA: {dna_rate:.1%} unsafe.\nCulture: {cul_rate:.1%}.",
+             "meme_q4_sue.png", crop=(0.04, 0.96, 0.04, 0.96), width=3.0, size=25)
+
+# Slide 10: the model.
+caption_meme("tongue_cat.jpeg",
+             f"Rain-only model\n(AUC {K['logit_auc']:.2f}):",
+             "meme_model_tongue_cat.png", width=2.6, size=20)
+
+# Slide 12: the swimmer advice, as an argument over two speech labels.
+img = plt.imread(SRC / "football_argument.jpeg")
+h, w = img.shape[:2]
+fig = plt.figure(figsize=(4.6, 4.6 * h / w), facecolor="white")
+ax = fig.add_axes([0, 0, 1, 1])
+ax.imshow(img, interpolation="lanczos")
+ax.axis("off")
+ax.text(0.97, 0.95, "It's sunny today.\nThe lake is fine.", transform=ax.transAxes, ha="right",
+        va="top", fontsize=14, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE,
+        linespacing=1.05)
+ax.text(0.03, 0.95, "It rained\nyesterday.", transform=ax.transAxes, ha="left", va="top",
+        fontsize=14, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE, linespacing=1.05)
+ax.text(0.03, 0.05, f"Odds ratio {lag['1']:.2f}.\nCheck the flag.", transform=ax.transAxes,
+        ha="left", va="bottom", fontsize=14, color=GOLD, fontfamily=MEME_FONT,
+        path_effects=OUTLINE, linespacing=1.05)
+save(fig, "meme_swimmer_argument.png")
+
+# Slide 9: Q5. Risk has not gone away over time.
+img = plt.imread(SRC / "bonus.jpeg")
+img = img[:, int(0.11 * img.shape[1]):int(0.89 * img.shape[1])]  # trim the black side bars
+h, w = img.shape[:2]
+fig = plt.figure(figsize=(4.6, 4.6 * h / w), facecolor="white")
+ax = fig.add_axes([0, 0, 1, 1])
+ax.imshow(img, interpolation="lanczos")
+ax.axis("off")
+ax.text(0.5, 0.97, "NEVER GONNA GIVE YOU UP", transform=ax.transAxes, ha="center", va="top",
+        fontsize=19, color="white", fontfamily=MEME_FONT, path_effects=OUTLINE)
+ax.text(0.5, 0.04, f"Chicago bacteria, 2015 to 2026\n(no significant decline, p = {K['year_trend_p']:.2f})",
+        transform=ax.transAxes, ha="center", va="bottom", fontsize=13, color="white",
+        fontfamily=MEME_FONT, path_effects=OUTLINE, linespacing=1.1)
+save(fig, "meme_q5_never.png")
+
+# Slide 14: questions.
+caption_meme("propeller_cat.png", "Us, ready for\nyour questions:",
+             "meme_questions_cat.png", width=2.6, size=20)
+
+print(f"Wrote memes to {OUT}")
 print(f"Q4 overlap: culture {cul_rate:.1%}, DNA {dna_rate:.1%}, n={len(both)}")

@@ -165,8 +165,8 @@
 
 \raggedright
 \begin{columns}[T]
-\begin{column}{0.50\textwidth}
-\small
+\begin{column}{0.37\textwidth}
+\footnotesize
 \kicker{Sources}
 Chicago Data Portal: beach lab data ({\footnotesize\texttt{2ivx-z93u}}) and beach weather stations ({\footnotesize\texttt{k7hf-8y75}}), 211,060 hourly rows
 \vspace{0.6em}
@@ -175,8 +175,8 @@ Chicago Data Portal: beach lab data ({\footnotesize\texttt{2ivx-z93u}}) and beac
 Culture (\emph{E.~coli}): 235 CFU/100\,mL\\
 DNA (enterococci): 1,000 CCE/100\,mL
 \end{column}
-\begin{column}{0.44\textwidth}
-\small
+\begin{column}{0.37\textwidth}
+\footnotesize
 \kicker{Repairs that matter}
 \begin{itemize}
 \setlength{\itemsep}{0.05em}
@@ -186,6 +186,11 @@ DNA (enterococci): 1,000 CCE/100\,mL
 \item Foster wind sensor stuck from 2021
 \item Wind averaged as a vector, not a scalar
 \end{itemize}
+\end{column}
+\begin{column}{0.20\textwidth}
+\centering
+\vspace{-1.2em}
+\includegraphics[height=0.56\textheight]{meme_data_log.png}
 \end{column}
 \end{columns}
 \end{frame}
@@ -201,15 +206,15 @@ DNA (enterococci): 1,000 CCE/100\,mL
 \begin{column}{0.41\textwidth}
 \small
 \begin{itemize}
-\setlength{\itemsep}{0.1em}
-\item Citywide DNA advisory rate: \hl{6.98\%}.
+\setlength{\itemsep}{0pt}
+\item Citywide DNA rate: \hl{6.98\%}.
 \item Humboldt \hl{24.4\%}; Rogers 16.1\%; 63rd St 13.4\%.
 \item Lowest: Foster 1.6\%, Oak St 1.9\%.
 \item Median level vs.\ rate: $\rho=0.77$.
 \end{itemize}
 \vspace{0.5em}
 \centering
-\includegraphics[height=0.38\textheight]{meme_q1_expectation.png}
+\includegraphics[height=0.44\textheight]{meme_q1_polite_cat.png}
 \end{column}
 \end{columns}
 \end{frame}
@@ -276,7 +281,10 @@ The flag should look back two days, not just at today's sky.
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
 \centering
-\includegraphics[width=\textwidth]{fig04_wind_by_region.png}
+\includegraphics[width=0.92\textwidth]{fig04_wind_by_region.png}
+\vspace{0.2em}
+
+\includegraphics[height=0.27\textheight]{meme_q3_sleeping.png}
 \end{column}
 \begin{column}{0.40\textwidth}
 \small
@@ -314,7 +322,7 @@ McNemar $p=1.8\times10^{-24}$
 \vspace{0.5em}
 
 \centering
-\includegraphics[height=0.38\textheight]{meme_q4_same_days.png}
+\includegraphics[height=0.48\textheight]{meme_q4_sue.png}
 \vspace{0.4em}
 
 \raggedright
@@ -326,24 +334,36 @@ Advisory counts before and after the 2016 switch are \hl{not interchangeable}.
 % ================================================================ 9 Q5
 \presenter{Presenter: Tyler \quad$\cdot$\quad Q5}
 \begin{frame}{\qtag{Q5}Time and season}
+\begin{columns}[T]
+\begin{column}{0.64\textwidth}
 \centering
-\includegraphics[width=0.84\textwidth]{fig06_time_patterns.png}
+\includegraphics[width=\textwidth]{fig06_time_patterns.png}
+\vspace{0.1em}
+
 \raggedright
 \small
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item Yearly rates range from 2.3\% (2023) to \hl{14.6\%} (2018); trend $\rho=-0.47$, $p=0.14$.
+\item Yearly rates from 2.3\% (2023) to \hl{14.6\%} (2018); trend $\rho=-0.47$, $p=0.14$.
 \item July is the highest month (\hl{8.6\%}); May the lowest (5.1\%).
 \item Descriptive, not causal: method and sampling changed.
 \end{itemize}
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering
+\vspace{1.2em}
+\href{https://www.youtube.com/watch?v=dQw4w9WgXcQ}{\includegraphics[width=\textwidth]{meme_q5_never.png}}
+\end{column}
+\end{columns}
 \end{frame}
 
 % ================================================================ 10 model
 \presenter{Presenter: Tyler \quad$\cdot$\quad model and ROC}
 \begin{frame}{What the model adds}
 \begin{columns}[T]
-\begin{column}{0.48\textwidth}
+\begin{column}{0.38\textwidth}
 \vspace{0.5em}
+\small
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}lrr@{}}
 \rowcolor{asumaroon}\color{white}\bfseries Predictor & \color{white}\bfseries OR &
@@ -357,13 +377,16 @@ South Side & 2.136 & $<0.001$\\
 \end{tabular}
 \vspace{0.8em}
 
-\small
 Pseudo-$R^2=0.056$; $n=16{,}965$\\[0.3em]
 Rain is associated with risk, but \hl{weak at the day level}.
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.34\textwidth}
 \centering
-\includegraphics[height=0.70\textheight,width=\textwidth,keepaspectratio]{fig08_rain_roc.png}
+\includegraphics[width=\textwidth]{fig08_rain_roc.png}
+\end{column}
+\begin{column}{0.24\textwidth}
+\centering
+\includegraphics[width=\textwidth]{meme_model_tongue_cat.png}
 \end{column}
 \end{columns}
 \end{frame}
@@ -390,37 +413,41 @@ Rain is associated with risk, but \hl{weak at the day level}.
 % ================================================================ 12 limitations
 \presenter{Presenter: Tyler \quad$\cdot$\quad limitations and next steps}
 \begin{frame}{Limitations and what we would do next}
-\vspace{0.4em}
+\vspace{0.2em}
 \begin{columns}[T]
-\begin{column}{0.47\textwidth}
-\small
+\begin{column}{0.46\textwidth}
+\footnotesize
 \kicker{Limitations}
 \begin{itemize}
-\setlength{\itemsep}{0.05em}
+\setlength{\itemsep}{0pt}
 \item Citywide weather, not beach currents.
 \item One morning grab sample per day.
 \item Culture readings capped near 2,420.
 \item Only 677 culture--DNA overlap days.
 \item Observational; omitted confounders.
 \end{itemize}
-\end{column}
-\begin{column}{0.47\textwidth}
-\small
+\vspace{0.5em}
 \kicker{Next steps}
 \begin{itemize}
-\setlength{\itemsep}{0.05em}
+\setlength{\itemsep}{0pt}
 \item Add turbidity, sewer overflows, and gull counts.
 \item Fit a beach-level hierarchical model.
 \item Test a 48-hour rain alert against real advisories.
 \item Build a public dashboard that labels the method switch.
 \end{itemize}
 \end{column}
-\end{columns}
-\vspace{0.5em}
-\begin{block}{For a swimmer}
+\begin{column}{0.50\textwidth}
+\centering
+\includegraphics[width=0.90\textwidth]{meme_swimmer_argument.png}
+\vspace{0.3em}
+
+\raggedright
+\small
+\kicker{For a swimmer}
 Check the official flag. After a wet day, assume the water may still be elevated the next
 morning. Rain is a warning, not a guarantee.
-\end{block}
+\end{column}
+\end{columns}
 \end{frame}
 
 % ================================================================ 13 team
@@ -453,8 +480,8 @@ Ana and Ivan divided the Phase 1 cleaning and report work.
 \presenter{}
 \begin{frame}[plain,c]
 \begin{columns}[c]
-\begin{column}{0.96\textwidth}
-\hspace*{0.4cm}\begin{minipage}{0.9\textwidth}
+\begin{column}{0.66\textwidth}
+\hspace*{0.4cm}\begin{minipage}{0.95\textwidth}
 {\fontsize{30}{34}\selectfont\bfseries\color{white}Questions?}
 \vspace{0.5em}
 
@@ -462,7 +489,7 @@ Ana and Ivan divided the Phase 1 cleaning and report work.
 \vspace{1em}
 
 \begin{tikzpicture}
-\node[draw=asugold,line width=0.8pt,rounded corners=4pt,inner sep=9pt,text width=12.2cm,
+\node[draw=asugold,line width=0.8pt,rounded corners=4pt,inner sep=9pt,text width=8.4cm,
       text=white,align=left,font=\normalsize]
   {{\footnotesize\bfseries\color{asugold}ONE-SENTENCE TAKEAWAY}\\[4pt]
    Rain in the previous 48 hours is a real but modest warning; the official advisory is still
@@ -474,6 +501,10 @@ Ana and Ivan divided the Phase 1 cleaning and report work.
 {\scriptsize\color{white!75!asumaroon}DAT 301 \quad$\cdot$\quad Arizona State University
 \quad$\cdot$\quad Fall 2026}
 \end{minipage}
+\end{column}
+\begin{column}{0.30\textwidth}
+\centering
+\includegraphics[width=0.92\textwidth]{meme_questions_cat.png}
 \end{column}
 \end{columns}
 \end{frame}
