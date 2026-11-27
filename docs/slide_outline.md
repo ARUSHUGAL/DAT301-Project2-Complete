@@ -2,7 +2,7 @@
 
 **Team:** Ana · Arush · Grayson · Ivan · Tyler
 
-This outline adapts Tyler's presentation template (branch `Tyler`) to the final Beamer deck in
+This outline adapts Tyler's presentation template (PR #4) to the final Beamer deck in
 `docs/slides.pdf`. The deck is the submitted presentation; this file is the slide-by-slide map
 used for rehearsal and for Tyler's Q5 segment.
 
