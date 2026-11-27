@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\definecolor{figuremaroon}{HTML}{800020}
+\definecolor{figuregold}{HTML}{B8860B}
+\definecolor{figureazure}{HTML}{007FFF}
+\definecolor{figuregray}{HTML}{595959}
+\definecolor{figureink}{HTML}{222222}
+\definecolor{figuregrid}{HTML}{E6E6E6}
+\newcommand{\swatch}[2]{\textcolor{#1}{\rule{0.9em}{0.9em}}\enspace\texttt{\##2}}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+{\LARGE\bfseries Figure Style}\\[3pt]
+{\large DAT 301 Project 2 \textbar{} Chicago Beach Water Quality}\\[3pt]
+{\small Prepared by Grayson \quad$\cdot$\quad Visualization lead}
+
+\section*{Typography and axes}
+
+Use DejaVu Sans in Matplotlib. Set titles to 14 pt bold, axis labels to 12 pt,
+tick labels and legends to 10 pt, and sample-size notes to 9 pt. Give each
+figure a descriptive title and label axes with units where applicable, such as
+\emph{Advisory rate (\%)} or \emph{Rainfall (mm)}. Start bar charts at zero.
+Use light horizontal gridlines for reading values and remove the top and right
+spines.
+
+\section*{Color}
+
+Use a white background and pair color with marker shapes, line styles, or
+direct labels so groups remain identifiable in grayscale. Keep each category's
+color and legend order consistent across figures.
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+Color & Use \\
+\midrule
+\swatch{figuremaroon}{800020} & Primary series or first group \\
+\swatch{figuregold}{B8860B} & Comparison series or second group \\
+\swatch{figureazure}{007FFF} & Third group when needed \\
+\swatch{figuregray}{595959} & Reference lines \\
+\swatch{figureink}{222222} & Text and axis labels \\
+\swatch{figuregrid}{E6E6E6} & Gridlines \\
+\bottomrule
+\end{tabular}
+
+\section*{Export and captions}
+
+Set the canvas to 7 $\times$ 4.5 inches with constrained layout. Save a vector
+PDF for LaTeX and a 300 dpi PNG (2100 $\times$ 1350 pixels) for previews. Use
+matching lowercase filenames in the repository's \texttt{figures/} directory,
+such as \texttt{figure\_04.pdf} and \texttt{figure\_04.png}. Check legibility
+at the size used in the report and slides.
+
+State the sample size and unit of observation in the figure note. Give group
+counts when denominators differ. If a figure shows intervals, name the interval
+type and confidence level in the note or caption.
+
+\end{document}

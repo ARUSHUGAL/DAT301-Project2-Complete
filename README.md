@@ -12,7 +12,7 @@
 | Phase 2 — analysis and writing | **Complete** | `phase-2` | `phase-2-complete` | Q1–Q5, model, 9 figures, report, slides |
 | Phase 3 — final review | **Complete** | `main`, `phase-3` | `phase-3-complete`, `v1.0.0` | Final QA, 10:40 rehearsal plan, speaker script, peer-feedback worksheet |
 
-Last updated: **November 12, 2026**
+Last updated: **November 27, 2026**
 
 `main` is the final Phase 3 snapshot and contains everything. `phase-3` points to the same
 commit. `phase-2` is frozen after the Phase 2 analysis and writing. `phase-1` is deliberately
@@ -31,6 +31,8 @@ documents.
 - **Project plan and contributions:** `docs/project_plan.pdf`, `docs/contributions.pdf`
 - **Phase 3 review:** `docs/phase3_final.pdf`
 - **Speaker script:** `docs/presentation_script.pdf`
+- **Figure style guide:** `docs/figure_style.pdf`
+- **Presentation outline:** `docs/slide_outline.md`
 - **Peer-feedback worksheet:** `docs/peer_feedback_worksheet.pdf`
 - **Figures:** `figures/` — nine PNG files
 - **Processed data:** `data/processed/` — five CSV files
@@ -91,8 +93,7 @@ v1.0.0               final release tag
 
 Two items are calendar actions rather than repository artifacts:
 
-1. Attend both December 1 and December 3; the assigned presentation date is still to be
-   announced.
+1. Group 2 presents on Tuesday, December 1; attend both December 1 and December 3.
 2. Each member emails their own confidential peer-feedback form to
    `neha.joshi.2@asu.edu` by **December 7, 2026**. Responses are not committed to this repo.
 
