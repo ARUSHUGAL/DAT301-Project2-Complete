@@ -34,6 +34,7 @@ documents.
 - **Speaker script:** `docs/presentation_script.pdf`
 - **Figure style guide:** `docs/figure_style.pdf`
 - **Presentation outline:** `docs/slide_outline.md`
+- **Fact-check checklist:** `docs/tyler_factcheck_checklist.md`
 - **Peer-feedback worksheet:** `docs/peer_feedback_worksheet.pdf`
 - **Figures:** `figures/` — nine PNG files
 - **Processed data:** `data/processed/` — five CSV files

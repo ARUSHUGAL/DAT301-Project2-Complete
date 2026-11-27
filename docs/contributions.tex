@@ -58,14 +58,14 @@ Member & Question & Functional lead & Hours & Main artifacts\\
 \midrule
 Ana & Weather cleaning and Q1 & Data steward & 22 & Weather cleaning and daily aggregation,
   Q1 section, Figure 1, data dictionary\\
-Arush & Q2 --- rain and lagged risk & Analysis and integration & 22 & Q2 section, lag analysis,
-  logistic model, notebook integration, code review, repository maintenance\\
+Arush & Q2 and Q5 & Analysis and slides & 22 & Q2 and Q5
+  sections, Figures 2--3 and 6--8, logistic model, Beamer slides, code review, repository\\
 Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 3--4 and 9, figure
-  style guide (\texttt{docs/figure\_style.pdf})\\
+  style guide\\
 Ivan & Q4 and report & Report and citations & 22 & Report skeleton, reference list, data
   dictionary, Q4 section, Figure 5, LaTeX editing\\
-Tyler & Q5 --- time and season & Reproducibility and slides & 22 & Q5 section, Figure 6,
-  Beamer slides, presentation outline, \texttt{make all} check\\
+Tyler & Q5 presenter & Fact-check & 22 & Number-by-number fact-check of
+  slides and report, citation and link audit, fresh-clone check, timed rehearsal\\
 \bottomrule
 \end{tabularx}
 \caption{Five equal 20\% shares.}
@@ -111,23 +111,24 @@ a beach's median level predicts its advisory rate.
 
 \textbf{Deliverables:} \texttt{data/processed/dna\_clean.csv},
 \texttt{culture\_clean.csv}, and \texttt{daily\_weather.csv}; notebook \S2 and \S3; Figure 1;
-the data-dictionary appendix; review of Tyler's Q5 prose. The weather cleaning and daily
+the data-dictionary appendix; review of the Q5 prose. The weather cleaning and daily
 aggregation follow Ana's implementation in PR \#1.
 
 \textbf{Definition of done:} the pipeline reproduces the Project 1 advisory rate within 0.1
 percentage points, the three alias pairs resolve to one beach each, and the output tables pass
 a missing-value audit.
 
-\subsection*{Arush --- analysis lead and Q2}
+\subsection*{Arush --- analysis lead, Q2 and Q5}
 
 \textbf{Owns:} the rain analysis, the lag odds ratios, the logistic model, the ROC curve, and
-the final notebook merge, plus code review, debugging, and repository maintenance across the
-project. Q2 asks whether rain in the prior 48 hours raises advisory risk and
-whether the signal is immediate or delayed.
+the time and season analysis, the Beamer slides, and the final notebook merge, plus code
+review, debugging, and repository maintenance across the project. Q2 asks whether rain in the
+prior 48 hours raises advisory risk and whether the signal is immediate or delayed. Q5 asks
+whether advisory risk changed across years and within the swim season.
 
-\textbf{Deliverables:} notebook \S4 and \S8; Figures 2, 3, 7, and 8; the model coefficient
-table; the integrated notebook; review and fixes of the full codebase; the repository and its
-tags.
+\textbf{Deliverables:} notebook \S4, \S7, and \S8; Figures 2, 3, 6, 7, and 8; the model
+coefficient table; the integrated notebook; \texttt{slides.pdf}; the reproducibility appendix and
+the \texttt{make all} build; review and fixes of the full codebase; the repository and its tags.
 
 \textbf{Definition of done:} the notebook runs end-to-end in a clean kernel, every headline
 number is written to \texttt{key\_results.json}, and the model's assumptions and limitations are
@@ -157,19 +158,21 @@ results; the report skeleton, reference list, and data dictionary; the compiled
 \textbf{Definition of done:} every factual claim has a source, every dataset ID and URL resolves,
 and the report compiles without warnings.
 
-\subsection*{Tyler --- reproducibility lead and Q5}
+\subsection*{Tyler --- fact-check and verification lead}
 
-\textbf{Owns:} the time and season analysis, the Beamer slides, the timed rehearsal, and the
-clean-clone check. Q5 asks whether advisory risk changed across years and within the swim
-season.
+\textbf{Owns:} independent verification of the final deliverables. Tyler checks every number on
+the slides and in the report against the executed notebook and \texttt{key\_results.json},
+audits every citation and dataset link, runs the fresh-clone rebuild, and leads the timed
+rehearsal. He presents Q5, the model, and the conclusions.
 
-\textbf{Deliverables:} notebook \S7; Figure 6; \texttt{slides.pdf}; the presentation outline
-(\texttt{slide\_outline.md}); the reproducibility appendix; the final \texttt{make all} run;
-review of Arush's model section.
+\textbf{Deliverables:} the completed fact-check log (\texttt{tyler\_factcheck\_checklist.md});
+a list of any mismatches, with fixes confirmed; the citation and link audit; the fresh-clone
+\texttt{make all} result; rehearsal timings for every speaker; the presentation outline
+(\texttt{slide\_outline.md}), adapted from his template; review of Arush's model section.
 
-\textbf{Definition of done:} a fresh clone plus \texttt{make all} reproduces the notebook, HTML,
-and all PDFs; the talk finishes under 12 minutes; every member has spoken for at least two
-minutes in rehearsal.
+\textbf{Definition of done:} every number in the deck and report traces to a notebook output;
+every link resolves; a fresh clone rebuilds; the talk finishes under 12 minutes with every
+member speaking at least two minutes.
 
 \section{Shared responsibilities}
 
@@ -226,10 +229,11 @@ Date & Member & Task and artifact & Reviewed by\\
 Nov 18 & Ana & Weather cleaning and daily weather table (PR \#1) & Arush\\
 Nov 18 & Arush & Q2 analysis and lag figure & Grayson\\
 Nov 19 & Grayson & Figure style guide and second-machine review (PR \#2) & Arush\\
-Nov 21 & Ivan & Report skeleton, references, and data dictionary & Tyler\\
+Nov 21 & Ivan & Report skeleton, references, and data dictionary & Arush\\
 Nov 19 & Tyler & Presentation outline and slide template (branch \texttt{Tyler}) & Ana\\
 Nov 24 & Ivan & Report draft and references & All\\
-Nov 26 & Tyler & Clean-clone build and slide draft & All\\
+Nov 26 & Arush & Clean-clone build, code review, and slide draft & All\\
+Nov 30 & Tyler & Fact-check log, citation audit, and fresh-clone check & Arush\\
 Nov 30 & All & Timed rehearsal and final fixes & All\\
 \bottomrule
 \end{tabularx}
