@@ -73,13 +73,16 @@ with teammates or post them here.
 | Ana | Weather cleaning and Q1 | Data steward |
 | Arush | Q2 and Q5, the model, the slides | Analysis, code review, and repository |
 | Grayson | Q3 and the figure style | Visualization |
-| Ivan | Q4, report structure, and citations | Report and citations |
+| Ivan | Q4, first lab-file cleaning, report structure, and citations | Report and citations |
 | Tyler | Presents Q5 and conclusions | Fact-check and verification |
 
 Details: [`docs/contributions.pdf`](docs/contributions.pdf). Grayson's figure style guide is
 [`docs/figure_style.pdf`](docs/figure_style.pdf); Tyler's presentation outline is
 [`docs/slide_outline.md`](docs/slide_outline.md) and his fact-check list is
-[`docs/tyler_factcheck_checklist.md`](docs/tyler_factcheck_checklist.md).
+[`docs/tyler_factcheck_checklist.md`](docs/tyler_factcheck_checklist.md). Ivan's lab-cleaning
+and first Q4 notebook is
+[`team_work/ivan_lab_cleaning_and_q4.ipynb`](team_work/ivan_lab_cleaning_and_q4.ipynb). It is a
+working draft: the submitted analysis is `analysis/DAT301_Project2.ipynb`.
 
 ---
 
@@ -87,6 +90,7 @@ Details: [`docs/contributions.pdf`](docs/contributions.pdf). Grayson's figure st
 
 ```text
 analysis/    the notebook and its HTML export            ← main report
+team_work/   teammates' working drafts (not part of the submission)
 data/raw/    the two original City of Chicago files
 data/processed/  cleaned tables produced by the notebook
 figures/     the nine plots (and the slide memes)
