@@ -108,18 +108,18 @@ Presentation                         & 2 & 2 & 2 & 2 & 3 & 11\\
 
 \subsection*{Ana --- data steward and Q1}
 
-\textbf{Owns:} the raw-to-clean pipeline, the beach alias map, coordinates and regions, and the
-data dictionary. Q1 asks which beaches and regions have the highest advisory rates and whether
+\textbf{Owns:} the weather cleaning and daily aggregation, the region labels, and the data
+dictionary. Q1 asks which beaches and regions have the highest advisory rates and whether
 a beach's median level predicts its advisory rate.
 
-\textbf{Deliverables:} \texttt{data/processed/dna\_clean.csv},
-\texttt{culture\_clean.csv}, and \texttt{daily\_weather.csv}; notebook \S2 and \S3; Figure 1;
+\textbf{Deliverables:} \texttt{data/processed/daily\_weather.csv}; the weather part of
+notebook \S3; Figure 1;
 the data-dictionary appendix; review of the Q5 prose. The weather cleaning and daily
 aggregation follow Ana's implementation in PR \#1.
 
-\textbf{Definition of done:} the pipeline reproduces the Project 1 advisory rate within 0.1
-percentage points, the three alias pairs resolve to one beach each, and the output tables pass
-a missing-value audit.
+\textbf{Definition of done:} the daily weather table has one row per date with rain,
+temperature, and vector-averaged morning wind; the stuck Foster sensor is removed; and the
+table passes a missing-value audit.
 
 \subsection*{Arush --- analysis lead, Q2 and Q5}
 

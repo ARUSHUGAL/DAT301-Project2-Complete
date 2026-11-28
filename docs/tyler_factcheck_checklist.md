@@ -39,19 +39,22 @@ OK or the mismatch.
 | 5, 6 | Lag ORs 1.38 / 1.80 / 1.14 / 0.98 | `rain_lag_or` | |
 | 6 | Rain OR 1.013 per mm; 1.139 per 10 mm | `logit_rain_or`, `rain_or_per_10mm` | |
 | 6, 10 | AUC = 0.57 | `logit_auc` | |
-| 6 | Meme: "odds ratio 1.80" | `rain_lag_or` → `"1"` | |
 | 7 | Offshore 7.05% vs. onshore 7.12%; p = 0.91 | `wind_rates`, `wind_p` | |
 | 7 | Onshore + wet 10.6%; offshore + wet 8.4% | notebook Q3 interaction output | |
 | 7 | Onshore OR 1.33 (1.13–1.57); 1.38 without Humboldt | `onshore_or`, `onshore_or_no_humboldt`; `tables/logit_odds_ratios.csv` | |
 | 8 | 677 beach-days; agreement 78.9%; κ = 0.216 | `overlap_n`, `overlap_agreement`, `kappa` | |
 | 8 | McNemar p = 1.8 × 10⁻²⁴ | `mcnemar_p` | |
-| 8 | Meme: culture 23.5%, DNA 6.5% | notebook Q4 agreement table: (129+30)/677 and (14+30)/677 | |
+| 8 | Slide text: culture 23.5%, DNA 6.5% on the overlap (report) | notebook Q4 agreement table: (129+30)/677 and (14+30)/677 | |
 | 8 | Figure labels: culture only 129, both 30, DNA only 14 | notebook Q4 agreement table | |
 | 9 | Yearly range 2.3% (2023) to 14.6% (2018); ρ = −0.47, p = 0.14 | `year_trend_rho`, `year_trend_p`; notebook Q5 output | |
 | 9 | July 8.6%; May 5.1% | notebook Q5 monthly output | |
 | 10 | Every OR and p in the model table | `tables/logit_odds_ratios.csv` | |
 | 10 | Pseudo-R² = 0.056; n = 16,965 | notebook model summary | |
 | 11 | Every number in the conclusions matches slides 4–9 | slides 4–9 | |
+| 3 | Meme: "31 two-digit years" | notebook §1 cleaning table | |
+| 4 | Meme: Humboldt is #1 | `top_beach` | |
+| 8 | Meme: culture flags 3.6× more days | notebook Q4 table: (129+30) ÷ (14+30) | |
+| 9 | Meme: "since 2015" with no significant decline | `year_trend_p` | |
 | 12 | Culture readings capped near 2,420 | notebook §1 (capped flag) | |
 | 13 | Team table matches `docs/contributions.pdf` | `docs/contributions.pdf` | |
 
