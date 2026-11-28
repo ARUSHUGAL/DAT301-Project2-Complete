@@ -61,14 +61,15 @@ Member & Question & Functional lead & Hours & Main artifacts\\
 \midrule
 Ana & Weather cleaning and Q1 & Data steward & 22 & Weather cleaning and daily aggregation,
   Q1 section, Figure 1, data dictionary\\
-Arush & Q2 and Q5 & Analysis and slides & 22 & Q2 and Q5
-  sections, Figures 2--3 and 6--8, logistic model, Beamer slides, code review, repository\\
+Arush & Q2 and Q5 & Analysis, report, and slides & 22 & Q2 and Q5
+  sections, Figures 2--3 and 6--8, logistic model, LaTeX report, Beamer slides, code review,
+  repository\\
 Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 3--4 and 9, figure
   style guide\\
 Ivan & Q4 and report & Report and citations & 22 & First lab-file cleaning, first Q4
-  analysis, report skeleton, reference list, data dictionary, LaTeX editing\\
+  analysis, report skeleton, reference list, data dictionary\\
 Tyler & Q5 presenter & Fact-check & 22 & Number-by-number fact-check of
-  slides and report, citation and link audit, fresh-clone check, timed rehearsal\\
+  slides and report, LaTeX check, citation and link audit, fresh-clone check, timed rehearsal\\
 \bottomrule
 \end{tabularx}
 \caption{Five equal 20\% shares.}
@@ -124,13 +125,15 @@ table passes a missing-value audit.
 \subsection*{Arush --- analysis lead, Q2 and Q5}
 
 \textbf{Owns:} the rain analysis, the lag odds ratios, the logistic model, the ROC curve, and
-the time and season analysis, the Beamer slides, and the final notebook merge, plus code
+the time and season analysis, the LaTeX report, the Beamer slides, and the final notebook
+merge, plus code
 review, debugging, and repository maintenance across the project. Q2 asks whether rain in the
 prior 48 hours raises advisory risk and whether the signal is immediate or delayed. Q5 asks
 whether advisory risk changed across years and within the swim season.
 
 \textbf{Deliverables:} notebook \S4, \S7, and \S8; Figures 2, 3, 6, 7, and 8; the model
-coefficient table; the integrated notebook; \texttt{slides.pdf}; the reproducibility appendix and
+coefficient table; the integrated notebook; \texttt{report.pdf}, written and compiled in LaTeX;
+\texttt{slides.pdf}; the reproducibility appendix and
 the \texttt{make all} build; review and fixes of the full codebase; the repository and its tags.
 
 \textbf{Definition of done:} the notebook runs end-to-end in a clean kernel, every headline
@@ -149,33 +152,34 @@ onshore wind raises risk and whether it compounds with rain.
 \textbf{Definition of done:} every figure has a title, units, sample-size note where needed, a
 colorblind-safe palette, and a caption that states the takeaway rather than repeating the axes.
 
-\subsection*{Ivan --- report editor and Q4}
+\subsection*{Ivan --- report structure, citations, and Q4}
 
-\textbf{Owns:} the culture--DNA comparison, the citation list, and the LaTeX report. Q4 asks
+\textbf{Owns:} the culture--DNA comparison, the report structure, and the citation list. Q4 asks
 whether the two lab methods agreed on unsafe days in the 2015--2016 overlap.
 
 \textbf{Deliverables:} the Phase 1 lab-file cleaning and the first Q4 analysis (overlap merge,
 Cohen's $\kappa$, McNemar test, agreement heatmap) in
-\texttt{team\_work/ivan\_lab\_cleaning\_and\_q4.ipynb}; notebook \S6; Figure 5; the report skeleton, reference list, and data dictionary; the compiled
-\texttt{report.pdf}; review of Grayson's Q3 section.
+\texttt{team\_work/ivan\_lab\_cleaning\_and\_q4.ipynb}; notebook \S6; Figure 5; the report skeleton, reference list, and data dictionary; review of Grayson's Q3 section.
 
-\textbf{Definition of done:} every factual claim has a source, every dataset ID and URL resolves,
-and the report compiles without warnings.
+\textbf{Definition of done:} every factual claim has a source and every dataset ID and URL
+resolves.
 
 \subsection*{Tyler --- fact-check and verification lead}
 
 \textbf{Owns:} independent verification of the final deliverables. Tyler checks every number on
 the slides and in the report against the executed notebook and \texttt{key\_results.json},
-audits every citation and dataset link, runs the fresh-clone rebuild, and leads the timed
-rehearsal. He presents Q5, the model, and the conclusions.
+checks the LaTeX documents, audits every citation and dataset link, runs the fresh-clone
+rebuild, and leads the timed rehearsal. He presents Q5, the model, and the conclusions.
 
 \textbf{Deliverables:} the completed fact-check log (\texttt{tyler\_factcheck\_checklist.md});
-a list of any mismatches, with fixes confirmed; the citation and link audit; the fresh-clone
+a list of any mismatches, with fixes confirmed; the LaTeX check of the report, slides, script,
+and contribution record; the citation and link audit; the fresh-clone
 \texttt{make all} result; rehearsal timings for every speaker; the presentation outline
 (\texttt{slide\_outline.md}), adapted from his template; review of Arush's model section.
 
 \textbf{Definition of done:} every number in the deck and report traces to a notebook output;
-every link resolves; a fresh clone rebuilds; the talk finishes under 12 minutes with every
+every link resolves; the LaTeX documents compile without errors, overfull lines, or broken
+references; a fresh clone rebuilds; the talk finishes under 12 minutes with every
 member speaking at least two minutes.
 
 \section{Shared responsibilities}

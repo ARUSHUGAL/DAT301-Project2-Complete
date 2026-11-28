@@ -72,6 +72,21 @@ OK or the mismatch.
 - [ ] Every reference in the notebook also appears in the report, and the other way round.
 - [ ] Every data source used in the notebook is cited.
 
+## Part 3b — LaTeX check
+
+The report, slides, speaker script, and contribution record are written in LaTeX (the `.tex`
+files in `docs/`). After the rebuild in Part 4, check each one:
+
+| File | Opens and looks right | Log has no `!` errors | No "Overfull" lines | No `??` for a figure, table, or citation | No typos you can see |
+|---|---|---|---|---|---|
+| `docs/report.pdf` | | | | | |
+| `docs/slides.pdf` | | | | | |
+| `docs/presentation_script.pdf` | | | | | |
+| `docs/contributions.pdf` | | | | | |
+
+To check a log, open the matching `.log` file in `docs/` (for example `report.log`) and search
+for `!` and `Overfull`. In the PDFs, search for `??`. Log any problem in Part 6.
+
 ## Part 4 — Fresh-clone rebuild
 
 Run on your own machine, from an empty folder:
@@ -117,7 +132,7 @@ Run the full talk with a stopwatch. Target 10:40; hard limit 12:00.
 
 ## Sign-off
 
-- [ ] Parts 1–5 complete
+- [ ] Parts 1–5 complete, including the LaTeX check (Part 3b)
 - [ ] Mismatch log sent to Arush on: ____________
 - [ ] All mismatches fixed and re-checked
 
