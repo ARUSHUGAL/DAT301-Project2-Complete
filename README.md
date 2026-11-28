@@ -73,7 +73,7 @@ with teammates or post them here.
 | Ana | Weather cleaning and Q1 | Data steward |
 | Arush | Q2 and Q5, the model, the report, the slides | Analysis, code review, and repository |
 | Grayson | Q3 and the figure style | Visualization |
-| Ivan | Q4, first lab-file cleaning, report structure, and citations | Report and citations |
+| Ivan | Q4, first lab-file cleaning, report outline, and citations | Report outline and citations |
 | Tyler | Presents Q5 and conclusions | Fact-check, LaTeX check, and verification |
 
 Details: [`docs/contributions.pdf`](docs/contributions.pdf). Grayson's figure style guide is

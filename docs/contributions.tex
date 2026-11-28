@@ -32,23 +32,22 @@ Fall 2026
 
 The assignment requires every member to contribute equally across research, data collection,
 cleaning, analysis, visualization, interpretation, writing, and presentation. A simple
-``everyone does a bit of everything'' plan is hard to audit, so this project uses a
-\textbf{one-question, one-lead} structure:
+``everyone does a bit of everything'' plan is hard to audit, so each member has a named part
+of the work:
 
 \begin{itemize}
-\item Each member owns one research question end-to-end: cleaning decisions for that question,
-      the analysis, the figure, the written section, and the presentation segment.
-\item Each member also owns one functional lead role that serves the whole team.
-\item Every member reviews one teammate's section and attends every meeting.
-\item The work plan totals 110 hours; each member is assigned exactly 22 hours (20\%).
+\item Each member leads a named part of the analysis or the deliverables and presents a
+      2--3 minute segment.
+\item Each member also has one functional role that serves the whole team.
+\item Every member reviews one teammate's work and attends every meeting.
+\item The kickoff plan budgeted 110 hours, 22 per member (20\%).
 \end{itemize}
 
 Ana and Ivan divided the Phase 1 cleaning and report work. Ana completed the weather cleaning
 and daily aggregation (PR \#1). Ivan wrote the first lab-file cleaning (two-digit years,
 coordinates, beach aliases, capped culture flag, and the DNA/culture split) and the first Q4
 analysis, in \texttt{team\_work/ivan\_lab\_cleaning\_and\_q4.ipynb}; his role also covers the
-report skeleton, reference list, and data
-dictionary.
+report skeleton and reference list, and he checked the data dictionary.
 
 \section{Ownership at a glance}
 
@@ -64,10 +63,10 @@ Ana & Weather cleaning and Q1 & Data steward & 22 & Weather cleaning and daily a
 Arush & Q2 and Q5 & Analysis, report, and slides & 22 & Q2 and Q5
   sections, Figures 2--3 and 6--8, logistic model, LaTeX report, Beamer slides, code review,
   repository\\
-Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 3--4 and 9, figure
+Grayson & Q3 --- onshore wind & Visualization & 22 & Q3 section, Figures 4 and 9, figure
   style guide\\
-Ivan & Q4 and report & Report and citations & 22 & First lab-file cleaning, first Q4
-  analysis, report skeleton, reference list, data dictionary\\
+Ivan & Q4 and citations & Report outline and citations & 22 & First lab-file cleaning,
+  first Q4 analysis, report skeleton, reference list, data-dictionary check\\
 Tyler & Q5 presenter & Fact-check & 22 & Number-by-number fact-check of
   slides and report, LaTeX check, citation and link audit, fresh-clone check, timed rehearsal\\
 \bottomrule
@@ -77,8 +76,9 @@ Tyler & Q5 presenter & Fact-check & 22 & Number-by-number fact-check of
 
 \section{Work breakdown}
 
-The table assigns hours by phase. The row totals equal the column totals: 110 hours, 22 per
-person.
+The kickoff plan assigned hours by phase, 22 per person. Roles shifted during the project:
+Arush took on Q5, the LaTeX report, and the slides, and Tyler moved to fact-checking and
+verification. Section~4 lists the final responsibilities.
 
 \begin{table}[h]
 \centering
@@ -102,7 +102,7 @@ Presentation                         & 2 & 2 & 2 & 2 & 3 & 11\\
   & \textbf{22} & \textbf{110}\\
 \bottomrule
 \end{tabular}
-\caption{Equal hour allocation.}
+\caption{Planned hour allocation at kickoff.}
 \end{table}
 
 \section{Individual responsibilities}
@@ -159,7 +159,9 @@ whether the two lab methods agreed on unsafe days in the 2015--2016 overlap.
 
 \textbf{Deliverables:} the Phase 1 lab-file cleaning and the first Q4 analysis (overlap merge,
 Cohen's $\kappa$, McNemar test, agreement heatmap) in
-\texttt{team\_work/ivan\_lab\_cleaning\_and\_q4.ipynb}; notebook \S6; Figure 5; the report skeleton, reference list, and data dictionary; review of Grayson's Q3 section.
+\texttt{team\_work/ivan\_lab\_cleaning\_and\_q4.ipynb}, which became the basis for notebook \S6
+and Figure 5 (the final version corrects the advisory thresholds); the report skeleton and
+reference list; the data-dictionary check; review of Grayson's Q3 section.
 
 \textbf{Definition of done:} every factual claim has a source and every dataset ID and URL
 resolves.
@@ -188,7 +190,7 @@ member speaking at least two minutes.
 \item Attend the Tuesday meeting and the Saturday check-in; send a written update if absent.
 \item Review one teammate's section before the Nov 26 internal review.
 \item Keep the notebook executable; never commit an error cell.
-\item Present your own question for 2--3 minutes and answer questions in your area.
+\item Present your own segment for 2--3 minutes and answer questions in your area.
 \item Submit your own confidential peer-feedback form by December 7; do not share responses.
 \end{itemize}
 
@@ -237,9 +239,10 @@ Date & Member & Task and artifact & Reviewed by\\
 Nov 18 & Ana & Weather cleaning and daily weather table (PR \#1) & Arush\\
 Nov 18 & Arush & Q2 analysis and lag figure & Grayson\\
 Nov 19 & Grayson & Figure style guide and second-machine review (PR \#2) & Arush\\
-Nov 21 & Ivan & Report skeleton, references, and data dictionary & Arush\\
+Phase 1 & Ivan & Lab-file cleaning and first Q4 analysis (\texttt{team\_work/} notebook) & Arush\\
+Nov 21 & Ivan & Report skeleton, references, and data-dictionary check & Arush\\
 Nov 19 & Tyler & Presentation outline and slide template (PR \#4) & Ana\\
-Nov 24 & Ivan & Report draft and references & All\\
+Nov 24 & Arush & LaTeX report draft, with Ivan's references & All\\
 Nov 26 & Arush & Clean-clone build, code review, and slide draft & All\\
 Nov 30 & Tyler & Fact-check log, citation audit, and fresh-clone check & Arush\\
 Nov 30 & All & Timed rehearsal and final fixes & All\\
